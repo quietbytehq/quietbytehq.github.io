@@ -81,14 +81,14 @@
       "tagline": "A free school information system.",
       "description": "Offline-capable school administration: students, attendance, exams, fees and finance, teachers, reports and backups, plus transport, hostel, inventory and directory login. Works offline and syncs when the server is back, with an Android parent app and user manuals in English and Urdu. Alpha, for testers only.",
       "status": "development",
-      "version": "v0.5.0-alpha",
+      "version": "v0.6.0-alpha",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/madrasa",
-      "download": "https://github.com/quietbytehq/madrasa/releases/tag/v0.5.0-alpha",
+      "download": "https://github.com/quietbytehq/madrasa/releases/tag/v0.6.0-alpha",
       "icon": "icons/madrasa.png"
     },
     {
@@ -108,13 +108,13 @@
       "tagline": "A fast, ad-free Firefox-based browser.",
       "description": "Built on Firefox ESR with ad and tracker blocking, privacy defaults and a calm new-tab page. A private built-in AI agent is planned. First preview, Linux only.",
       "status": "development",
-      "version": "v0.1.0",
+      "version": "v0.5.2",
       "platforms": [
         "Linux"
       ],
       "license": "MPL-2.0",
       "repo": "https://github.com/quietbytehq/LoboBrowser",
-      "download": "https://github.com/quietbytehq/LoboBrowser/releases/tag/v0.1.0",
+      "download": "https://github.com/quietbytehq/LoboBrowser/releases/tag/v0.5.2",
       "icon": "icons/lobster.png"
     },
     {
@@ -122,14 +122,14 @@
       "tagline": "Pop the balls, clear ten stages.",
       "description": "A colourful Pang-inspired arcade game: ten illustrated stages, three rope styles, weapon upgrades, an illustrated story, optional global scoreboard and gamepad support. Built with Godot.",
       "status": "released",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/skypop",
-      "download": "https://github.com/quietbytehq/skypop/releases/tag/v1.1.0",
+      "download": "https://github.com/quietbytehq/skypop/releases/tag/v1.1.1",
       "icon": "icons/skypop.png"
     },
     {
@@ -137,14 +137,14 @@
       "tagline": "Microsoft Teams, made to work on Linux and Windows.",
       "description": "An unofficial Microsoft Teams desktop client with native Wayland, PipeWire screen sharing and camera support on Linux, a video studio with skin smoothing, and an adaptive network guardian for weak branch-office links. Version 2 adds a low-hardware mode for older PCs, a hardened sandbox and branch-office tools. For Linux and Windows. Not affiliated with Microsoft.",
       "status": "released",
-      "version": "v2.0.0",
+      "version": "v2.2.1",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/teamux",
-      "download": "https://github.com/quietbytehq/teamux/releases/tag/v2.0.0",
+      "download": "https://github.com/quietbytehq/teamux/releases/tag/v2.2.1",
       "icon": "icons/teamux.png"
     },
     {
@@ -152,14 +152,14 @@
       "tagline": "Pool, snooker and a 48-rival championship.",
       "description": "A cue-sports game: ten pool, snooker and carom modes, local two-player, AI rivals and a comic-style championship. Source is Apache-2.0; the bundled music is licensed for use inside the game only.",
       "status": "released",
-      "version": "v0.7.2",
+      "version": "v0.8.2",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0 (source)",
       "repo": "https://github.com/quietbytehq/the-last-pocket",
-      "download": "https://github.com/quietbytehq/the-last-pocket/releases/tag/v0.7.2",
+      "download": "https://github.com/quietbytehq/the-last-pocket/releases/tag/v0.8.2",
       "icon": "icons/the-last-pocket.png"
     },
     {
@@ -182,7 +182,7 @@
       "tagline": "A 2D fighting game set in Pakistan.",
       "description": "An arcade fighter with four fighters (Rustam of Karachi, Baba Sher of Hunza, Tiago of Rio and the new Mei Lin of Chengdu), four living stages, full voice acting and ultra moves. Made with Godot.",
       "status": "released",
-      "version": "v0.6.0",
+      "version": "v0.8.2",
       "platforms": [
         "Linux",
         "Windows"
@@ -190,14 +190,14 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/dangal",
       "icon": "icons/dangal.png",
-      "download": "https://github.com/quietbytehq/dangal/releases/tag/v0.6.0"
+      "download": "https://github.com/quietbytehq/dangal/releases/tag/v0.8.2"
     },
     {
       "name": "Firebreak",
       "tagline": "A jungle gallery shooter.",
       "description": "An Operation Wolf-style gallery shooter: hold your position as the battlefield pans across a river village, shoot enemies, spare the villagers, buy weapons. Early development build, stages 1 to 3 of twelve.",
       "status": "development",
-      "version": "v0.5.1",
+      "version": "v0.7.0",
       "platforms": [
         "Linux",
         "Windows"
@@ -205,7 +205,7 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/firebreak",
       "icon": "icons/firebreak.png",
-      "download": "https://github.com/quietbytehq/firebreak/releases/tag/v0.5.1"
+      "download": "https://github.com/quietbytehq/firebreak/releases/tag/v0.7.0"
     },
     {
       "name": "Darsgah",
