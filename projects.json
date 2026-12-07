@@ -180,9 +180,9 @@
     {
       "name": "Dangal",
       "tagline": "A 2D fighting game set in Pakistan.",
-      "description": "An arcade fighter with four fighters (Rustam of Karachi, Baba Sher of Hunza, Tiago of Rio and the new Mei Lin of Chengdu), four living stages, full voice acting and ultra moves. Made with Godot.",
+      "description": "An arcade fighter with ten fighters from around the world, each with a home stage, an ultra move and a painted comic story in Arcade mode, ending with the White Demon. Play the CPU or a friend. Made with Godot.",
       "status": "released",
-      "version": "v0.8.2",
+      "version": "v1.0.0",
       "platforms": [
         "Linux",
         "Windows"
@@ -190,7 +190,7 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/dangal",
       "icon": "icons/dangal.png",
-      "download": "https://github.com/quietbytehq/dangal/releases/tag/v0.8.2"
+      "download": "https://github.com/quietbytehq/dangal/releases/tag/v1.0.0"
     },
     {
       "name": "Firebreak",
@@ -206,6 +206,48 @@
       "repo": "https://github.com/quietbytehq/firebreak",
       "icon": "icons/firebreak.png",
       "download": "https://github.com/quietbytehq/firebreak/releases/tag/v0.7.0"
+    },
+    {
+      "name": "Ferry",
+      "tagline": "Move virtual machines between hypervisors.",
+      "description": "Migrates VMs between VMware ESXi, Proxmox VE and Hyper-V. It checks free space before it starts and verifies the copy afterwards. Disks flow directly between the hypervisors, so your own machine needs almost no space.",
+      "status": "released",
+      "version": "v0.10.0",
+      "platforms": [
+        "Linux",
+        "Windows"
+      ],
+      "license": "Apache-2.0",
+      "repo": "https://github.com/quietbytehq/ferry",
+      "download": "https://github.com/quietbytehq/ferry/releases/tag/v0.10.0",
+      "icon": "icons/ferry.png"
+    },
+    {
+      "name": "Street Brawl",
+      "tagline": "An arcade beat-'em-up for one or two players.",
+      "description": "Three heroes take back the city from Baron Krone's gang across twelve stages: back alleys, a moving subway train, a night market and a car-smashing bonus round. Co-op on one screen. Made with Godot.",
+      "status": "released",
+      "version": "v1.0.0",
+      "platforms": [
+        "Linux",
+        "Windows"
+      ],
+      "license": "Apache-2.0",
+      "repo": "https://github.com/quietbytehq/street-brawl",
+      "download": "https://github.com/quietbytehq/street-brawl/releases/tag/v1.0.0",
+      "icon": "icons/street-brawl.png"
+    },
+    {
+      "name": "Boba King",
+      "tagline": "A 2D arcade rescue adventure.",
+      "description": "Nugget, a little mechanic with a hammer, chases King Boba across 11 stages to free Madhu, with parachute supply drops from Wajo along the way. Made with Godot. In development, no release yet.",
+      "status": "development",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "Apache-2.0",
+      "repo": "https://github.com/quietbytehq/boba-king",
+      "icon": "icons/boba-king.png"
     },
     {
       "name": "Darsgah",
