@@ -42,12 +42,13 @@ h1,h2,h3{margin:0;letter-spacing:-.02em}
 .btn.small{padding:8px 16px;font-size:14px;border-radius:10px}
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(900px 500px at 78% 12%,#f6b94a2e,transparent 60%),linear-gradient(#0a2a44,#06121f 70%)}
 .sun{position:absolute;right:12%;top:15%;width:110px;height:110px;border-radius:50%;background:#ffd98a;box-shadow:0 0 0 14px #f6b94a22,0 0 0 34px #f6b94a14,0 0 90px 30px #f6b94a40;z-index:-2}}
-.waves{position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:-1}
-.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:sway 14s linear infinite}
-.waves svg:nth-child(2){animation-duration:22s;animation-direction:reverse;opacity:.7;height:85%}
-.waves svg:nth-child(3){animation-duration:30s;opacity:.5;height:65%}
-@keyframes sway{to{transform:translateX(-50%)}}
-.hero .in{padding:120px 0 150px;max-width:840px;margin:0 auto}
+.waves{position:absolute;left:0;right:0;bottom:0;height:150px;overflow:hidden;pointer-events:none;z-index:0}
+.waves svg{position:absolute;left:0;bottom:0;width:4800px;max-width:none;height:150px;display:block;animation:sway 16s linear infinite}
+.waves svg:nth-child(2){animation-duration:24s;animation-direction:reverse;opacity:.75;height:120px}
+.waves svg:nth-child(3){animation-duration:34s;opacity:.9;height:80px}
+@keyframes sway{to{transform:translateX(-2400px)}}
+.hero .wrap{position:relative;z-index:1}
+.hero .in{padding:120px 0 190px;max-width:840px;margin:0 auto}
 .logo{width:136px;height:136px;margin:0 auto 22px;border-radius:30px;box-shadow:0 20px 70px #0ea5b788,0 0 0 1px #ffffff22;animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-9px) rotate(-1.5deg)}}
 .kicker{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);border:1px solid #f6b94a66;padding:5px 14px;border-radius:99px;background:#f6b94a14;margin-bottom:20px}
