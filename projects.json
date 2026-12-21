@@ -190,7 +190,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/dangal",
       "icon": "icons/dangal.png",
-      "download": "https://github.com/quietbytehq/dangal/releases/tag/v1.1.1"
+      "download": "https://github.com/quietbytehq/dangal/releases/tag/v1.1.1",
+      "page": "dangal/"
     },
     {
       "name": "Firebreak",
@@ -284,19 +285,6 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/sound-garden",
       "icon": "icons/sound-garden.png"
-    },
-    {
-      "name": "Darsgah",
-      "tagline": "Online classes that work on weak internet.",
-      "description": "A low-bandwidth online classroom for schools, built on Jitsi: a server and a simple desktop client for Linux and Windows. Design stage, no release yet.",
-      "status": "planned",
-      "platforms": [
-        "Linux",
-        "Windows"
-      ],
-      "license": "Apache-2.0",
-      "repo": "https://github.com/quietbytehq/darsgah",
-      "icon": "icons/darsgah.png"
     },
     {
       "name": "QuietByte Office",

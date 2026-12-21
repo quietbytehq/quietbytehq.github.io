@@ -59,6 +59,15 @@ h2{font-size:14px;text-transform:uppercase;letter-spacing:2px;color:var(--mute);
 footer{margin:70px 0 40px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--mute)}
 .empty{color:var(--mute)}
+.total{display:inline-flex;align-items:baseline;gap:10px;margin:34px 0 0;padding:10px 18px;border:1px solid var(--line);background:var(--panel);border-radius:99px;box-shadow:0 1px 2px rgba(27,36,51,.05)}
+.total b{font-size:26px;color:var(--accent);letter-spacing:-.5px}.total span{color:var(--mute);font-size:14px}
+.toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;counter-reset:rk}
+.rank{position:relative;display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;text-decoration:none;color:var(--text);transition:.2s;box-shadow:0 1px 2px rgba(27,36,51,.05)}
+.rank:hover{border-color:#a9bbd6;transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,99,235,.10)}
+.rank::before{counter-increment:rk;content:counter(rk);position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(37,99,235,.4)}
+.rank img{width:46px;height:46px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:3px;flex:none}
+.rank strong{display:block;font-size:17px;letter-spacing:-.2px}.rank small{color:var(--mute);font-size:13px}
+.dl{font-size:12px;color:var(--accent);background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25)!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -77,7 +86,13 @@ footer a{color:var(--mute)}
     <p>Open-source desktop apps for Linux and Windows. Free to use, share and build on — including commercially.</p>
     <a class="btn" href="#projects">Browse projects</a>
     <a class="btn ghost" href="https://github.com/quietbytehq">View on GitHub</a>
+    <div><div class="total" id="total" hidden><b id="totalN"></b><span id="totalT"></span></div></div>
   </header>
+
+  <section id="top" hidden>
+    <h2>Most downloaded</h2>
+    <div class="toprow" id="topGrid"></div>
+  </section>
 
   <section id="projects">
     <h2>Projects</h2>
@@ -103,19 +118,23 @@ footer a{color:var(--mute)}
 <script>
 const LABEL={released:"Released",development:"In development",planned:"Planned"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let all=[],filter="all";
+let all=[],filter="all",stats={};
+const nf=n=>n.toLocaleString("en-US");
+const repoOf=p=>(p.repo||"").replace(/\/$/,"").split("/").pop();
+const dlOf=p=>stats.projects&&stats.projects[repoOf(p)]||0;
 document.getElementById("yr").textContent=new Date().getFullYear();
 
 function render(){
-  const list=all.filter(p=>filter==="all"||p.status===filter);
+  const list=all.filter(p=>filter==="all"||p.status===filter).slice().sort((a,b)=>dlOf(b)-dlOf(a));
   const g=document.getElementById("grid");
   g.innerHTML=list.length?list.map(p=>`
     <article class="card">
       <div class="top"><h3>${p.icon?`<img class="icon" src="${esc(p.icon)}" alt="" width="42" height="42">`:""}${esc(p.name)}</h3><span class="badge ${esc(p.status)}">${LABEL[p.status]||esc(p.status)}${p.version?" · "+esc(p.version):""}</span></div>
       <p class="tag">${esc(p.tagline||"")}</p>
       <p class="desc">${esc(p.description||"")}</p>
-      <div class="meta">${(p.platforms||[]).map(x=>`<span>${esc(x)}</span>`).join("")}${p.license?`<span>${esc(p.license)}</span>`:""}</div>
+      <div class="meta">${(p.platforms||[]).map(x=>`<span>${esc(x)}</span>`).join("")}${p.license?`<span>${esc(p.license)}</span>`:""}${dlOf(p)?`<span class="dl">⬇ ${nf(dlOf(p))} downloads</span>`:""}</div>
       <div class="links">
+        ${p.page?`<a href="${esc(p.page)}"><strong>Explore</strong></a>`:""}
         ${p.download?`<a href="${esc(p.download)}">Download</a>`:""}
         ${p.repo?`<a href="${esc(p.repo)}">Source</a>`:""}
         ${!p.download&&!p.repo?`<span class="empty" style="font-size:14px">Coming soon</span>`:""}
@@ -128,7 +147,16 @@ function filters(){
   f.innerHTML=keys.map(k=>`<button data-k="${k}" class="${k===filter?"on":""}">${k==="all"?"All":LABEL[k]||k}</button>`).join("");
   f.onclick=e=>{const k=e.target.dataset.k;if(!k)return;filter=k;filters();render()};
 }
-fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{all=d.projects;filters();render()})
+function top(){
+  const t=all.filter(p=>dlOf(p)>0).sort((a,b)=>dlOf(b)-dlOf(a)).slice(0,4);
+  if(!t.length)return;
+  document.getElementById("top").hidden=false;
+  document.getElementById("topGrid").innerHTML=t.map(p=>`<a class="rank" href="${esc(p.page||p.download||p.repo)}">${p.icon?`<img src="${esc(p.icon)}" alt="">`:""}<span><strong>${esc(p.name)}</strong><small>${nf(dlOf(p))} downloads${p.version?" · "+esc(p.version):""}</small></span></a>`).join("");
+  document.getElementById("totalN").textContent=nf(stats.total||0);
+  document.getElementById("totalT").textContent="downloads across "+t.length+" of our top apps and "+all.filter(p=>dlOf(p)>0).length+" released apps";
+}
+Promise.all([fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()),fetch("stats.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{all=d.projects;stats=s||{};filters();render();top();
+ if(stats.total){document.getElementById("total").hidden=false;document.getElementById("totalN").textContent=nf(stats.total);document.getElementById("totalT").textContent="downloads of "+all.filter(p=>dlOf(p)>0).length+" apps, and counting"}})
  .catch(()=>{document.getElementById("grid").innerHTML='<p class="empty">Could not load projects.</p>'});
 </script>
 </body>
