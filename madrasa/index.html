@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a3d">
+<title>Madrasa — Free, open-source School Information System (English and Urdu)</title>
+<meta name="description" content="Madrasa is a free, open-source school information system for Linux and Windows: students, attendance, exams, fees, timetable, library, transport and more. Works offline, in English and Urdu, with an Android parent app. Alpha, for testers.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="canonical" href="https://quietbytehq.uk/madrasa/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Madrasa — a free school information system">
+<meta property="og:description" content="Offline-capable school administration in English and Urdu. Free, open source, alpha.">
+<meta property="og:image" content="https://quietbytehq.uk/madrasa/img/overview-dashboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Madrasa","applicationCategory":"EducationalApplication","operatingSystem":"Linux, Windows 10/11, Android","description":"Free, open-source school information system. Alpha.","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://quietbytehq.uk/madrasa/","image":"https://quietbytehq.uk/madrasa/img/overview-dashboard.webp","publisher":{"@type":"Organization","name":"QuietByte","url":"https://quietbytehq.uk"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#06163a;--bg2:#0a2352;--panel:#0d2a60;--edge:#1c4287;--text:#f2f6ff;--mute:#a9bde3;--gold:#f2b134;--gold2:#ffd36e;--blue:#2f86f0;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold2)}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:11px 22px;background:linear-gradient(#06163af0,#06163a00);backdrop-filter:blur(8px)}
+.bar.solid{background:#06163af5;border-bottom:1px solid var(--edge)}
+.bar .left{display:flex;align-items:center;gap:14px}
+.bar .qb{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:4px 12px 4px 4px;border:1px solid #ffffff26;border-radius:99px;background:#ffffff0d;transition:.2s}
+.bar .qb:hover{border-color:var(--gold)}.bar .qb img{border-radius:50%;background:#fff}
+.bar .sep{width:1px;height:22px;background:#ffffff33}
+.bar .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--text);text-decoration:none}
+.bar .brand img{width:30px;height:30px;border-radius:8px}
+.bar nav{display:flex;gap:22px;align-items:center}
+.bar nav a{color:var(--mute);text-decoration:none;font-size:14px}.bar nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:13px;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;font-family:inherit}
+.btn .os{width:22px;height:22px;flex:none}
+.btn.hot{background:linear-gradient(135deg,#ffd36e,#f2b134);color:#2a1d00;box-shadow:0 10px 34px #f2b13455,inset 0 1px 0 #ffffff66}
+.btn.hot:hover{transform:translateY(-2px);box-shadow:0 14px 44px #f2b13488}
+.btn.line{background:#ffffff0d;color:var(--text);border:1px solid #ffffff33}.btn.line:hover{border-color:var(--gold);transform:translateY(-2px)}
+.bar nav a.btn{color:#2a1d00}.btn.small{padding:8px 16px;font-size:14px;border-radius:10px}
+.hero{position:relative;padding:130px 0 80px;overflow:hidden;isolation:isolate;background:radial-gradient(800px 500px at 85% 0,#2f86f044,transparent 60%),radial-gradient(700px 400px at 0 30%,#f2b13422,transparent 60%),linear-gradient(#071a3d,#06163a)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(#ffffff22 1px,transparent 1.5px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 80%)}
+.moon{position:absolute;right:7%;top:100px;width:70px;height:70px;border-radius:50%;box-shadow:inset -18px 6px 0 0 var(--gold);transform:rotate(-20deg);z-index:-1;filter:drop-shadow(0 0 18px #f2b13499)}
+.hgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:46px;align-items:center}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);border:1px solid #f2b13466;padding:5px 14px;border-radius:99px;background:#f2b13414;margin-bottom:20px}
+.hero h1{font-size:clamp(54px,8.5vw,104px);line-height:.95;font-weight:900;background:linear-gradient(120deg,#fff 20%,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero .tagline{font-size:clamp(20px,2.6vw,28px);font-weight:600;margin:14px 0 14px}
+.hero p.lead{color:var(--mute);font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips span{font-size:13px;background:#ffffff10;border:1px solid #ffffff22;padding:5px 13px;border-radius:99px}.chips b{color:var(--gold2)}
+.alpha{margin-top:22px;font-size:14px;color:#c9d6f2;border-left:3px solid var(--gold);padding:6px 14px;background:#f2b1340f;border-radius:0 10px 10px 0}
+.frame{border-radius:14px;overflow:hidden;background:#0b1a3a;border:1px solid #ffffff2a;box-shadow:0 40px 90px #000a,0 0 0 1px #00000055;cursor:zoom-in}
+.frame .tb{height:30px;background:#14305f;display:flex;align-items:center;gap:7px;padding:0 12px}
+.frame .tb i{width:10px;height:10px;border-radius:50%;background:#ffffff40}.frame .tb i:nth-child(1){background:#ff6b6b}.frame .tb i:nth-child(2){background:#ffcf4d}.frame .tb i:nth-child(3){background:#4ade80}
+.frame img{width:100%;height:auto}
+.hero .frame{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);transition:transform .6s}.hero .frame:hover{transform:none}
+section{padding:96px 0;position:relative}
+.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(34px,5.5vw,58px);line-height:1.03;margin-bottom:16px;font-weight:800}
+.sub{color:var(--mute);max-width:42em;margin:0 0 40px;font-size:18px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+.strip{background:linear-gradient(90deg,#0a2352,#123a7a,#0a2352);border-block:1px solid var(--edge);padding:30px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;text-align:center}
+.strip b{display:block;font-size:40px;font-weight:900;background:linear-gradient(120deg,#fff,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.strip span{color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+/* tour */
+.tour{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+.tlist{display:grid;gap:8px}
+.tlist button{text-align:left;background:var(--panel);color:var(--mute);border:1px solid var(--edge);padding:12px 16px;border-radius:12px;cursor:pointer;font:inherit;font-size:15px;transition:.2s}
+.tlist button b{display:block;color:var(--text);font-size:16px}
+.tlist button.on{background:linear-gradient(135deg,#ffd36e,#f2b134);color:#4a3300;border-color:transparent}.tlist button.on b{color:#2a1d00}
+.tstage .cap{margin:14px 4px 0;color:var(--mute);font-size:15px}
+.tstage .cap b{color:var(--text)}
+.note-demo{font-size:12px;color:#8ea6d6;margin-top:10px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.feat div{background:linear-gradient(160deg,#10306b,var(--panel));border:1px solid var(--edge);border-radius:var(--r);padding:26px;transition:.3s}
+.feat div:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 44px #f2b13422}
+.feat i{font-style:normal;font-size:30px;display:block;margin-bottom:10px}
+.feat h3{font-size:21px;margin-bottom:6px}.feat p{margin:0;color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair figcaption{margin-top:8px;font-size:13px;color:#8ea6d6;text-align:center}
+.phones{display:flex;gap:22px;justify-content:center;align-items:flex-start}
+.phone{width:min(240px,42vw);border-radius:30px;overflow:hidden;border:8px solid #0a0f1f;background:#0a0f1f;box-shadow:0 30px 70px #000a;cursor:zoom-in}
+.phone:nth-child(2){margin-top:36px}
+.points{list-style:none;padding:0;margin:0}
+.points li{display:flex;gap:12px;margin:14px 0;color:var(--mute)}.points li b{color:var(--text)}
+.points li::before{content:"";flex:none;width:9px;height:9px;margin-top:10px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--blue))}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border-radius:var(--r);overflow:hidden;border:1px solid var(--edge)}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
+th{background:#123a7a;color:var(--gold2);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+td{color:var(--mute)}td:first-child{color:var(--text);font-weight:700;white-space:nowrap}
+.scrollx{overflow-x:auto;border-radius:var(--r)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--panel);color:var(--mute);border:1px solid var(--edge);padding:9px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:15px}
+.tabs button.on{background:linear-gradient(135deg,#ffd36e,#f2b134);color:#2a1d00;border-color:transparent;font-weight:700}
+.pane{display:none;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:26px}.pane.on{display:block}
+.pane p{margin:0 0 14px;color:var(--mute)}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#040d24;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;font:15px ui-monospace,Menlo,monospace;color:#ffe3a3;margin:8px 0;overflow-x:auto}.code code{white-space:nowrap}
+.copy{flex:none;background:#123a7a;color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:5px 12px;font:600 12px inherit;cursor:pointer}.copy:hover{border-color:var(--gold)}
+.dls{display:flex;gap:10px;flex-wrap:wrap}
+.note{max-width:46em;margin:0 auto;color:var(--mute)}.note h2{font-size:clamp(30px,4.5vw,46px)}.note b{color:var(--text)}
+.final{text-align:center;background:radial-gradient(700px 300px at 50% 0,#f2b13430,transparent 70%),linear-gradient(#06163a,#0a2352);border-top:1px solid var(--edge)}
+.final h2{font-size:clamp(40px,7vw,80px)}
+footer{padding:36px 0 50px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:100;background:#020816ee;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.lb.on{display:flex}.lb img{max-height:92vh;max-width:94vw;border-radius:10px;box-shadow:0 30px 90px #000}
+@media(max-width:900px){.hgrid,.split{grid-template-columns:1fr}.tour{grid-template-columns:1fr}.tlist{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.hero .frame{transform:none}.bar nav a.h{display:none}.bar .qb span{display:none}.bar .qb{padding:3px}.moon{display:none}.pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="left"><a class="qb" href="/" title="QuietByte home"><img src="../logo.png" alt="" width="30" height="30"><span>QuietByte</span></a><i class="sep"></i><a class="brand" href="#top"><img src="img/icon.png" alt="">Madrasa</a></div>
+  <nav><a class="h" href="#tour">Tour</a><a class="h" href="#editions">Editions</a><a class="h" href="#urdu">Urdu</a><a class="h" href="#install">Install</a><a class="btn hot small" href="#install">Download</a></nav>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="kicker">Free · Open source · Alpha</span>
+      <h1>Madrasa</h1>
+      <div class="tagline">A school information system that works when the internet does not.</div>
+      <p class="lead">Students, attendance, exams, fees, timetable and more, in one free app for Linux and Windows. English and Urdu. One school or a whole network of them.</p>
+      <div class="cta">
+        <a class="btn hot" id="dlW" href="#install"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 5.6 14 4v11H3zM15.5 3.8 29 2v13H15.5zM3 16.5h11V28L3 26.4zM15.5 16.5H29V30l-13.5-1.9z"/></svg>Download for Windows</a>
+        <a class="btn hot" id="dlL" href="#install"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19" rx="9" ry="11" fill="#1b1b1f"/><ellipse cx="16" cy="21" rx="5.6" ry="8" fill="#f4f4f4"/><circle cx="16" cy="7.5" r="5.6" fill="#1b1b1f"/><circle cx="13.9" cy="6.6" r="1.2" fill="#fff"/><circle cx="18.1" cy="6.6" r="1.2" fill="#fff"/><path d="M13.2 9.2q2.8 2.3 5.6 0q-1.2 2.4-2.8 2.4t-2.8-2.4z" fill="#f5a623"/><ellipse cx="11.2" cy="30" rx="4.2" ry="1.9" fill="#f5a623"/><ellipse cx="20.8" cy="30" rx="4.2" ry="1.9" fill="#f5a623"/></svg>Download for Linux</a>
+        <a class="btn line" href="#tour">Take the tour</a>
+      </div>
+      <div class="chips"><span><b>v<span class="ver">0.6.0</span>-alpha</b></span><span>Apache-2.0</span><span>English + اردو</span><span id="dlcount" hidden></span></div>
+      <p class="alpha"><b>Alpha:</b> testers are trying Madrasa with made-up data. It is not yet ready for a school's real records.</p>
+    </div>
+    <div class="frame" data-zoom="img/overview-dashboard.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/overview-dashboard.webp" alt="Madrasa dashboard showing attendance, backups, students and fees, with demo data" width="1280" height="760"></div>
+  </div>
+</div>
+<div class="strip reveal"><div class="wrap">
+  <div><b>~1,200</b><span>Students per school (Lite)</span></div>
+  <div><b>2</b><span>Languages, EN and اردو</span></div>
+  <div><b>4</b><span>Editions, one app family</span></div>
+  <div><b>Offline</b><span>Keeps working, syncs later</span></div>
+</div></div>
+
+<section id="tour"><div class="wrap">
+  <p class="eyebrow reveal">Product tour</p>
+  <h2 class="reveal">Everything a school office does, in one place</h2>
+  <p class="sub reveal">Real screens from the app. All names and figures are demo data, so no real school or child appears here. Click a picture to enlarge it.</p>
+  <div class="tour reveal">
+    <div class="tlist" id="tlist"></div>
+    <div class="tstage"><div class="frame" id="tframe"><div class="tb"><i></i><i></i><i></i></div><img id="timg" src="img/students-list.webp" alt="" width="1280" height="760"></div><p class="cap" id="tcap"></p></div>
+  </div>
+</div></section>
+
+<section style="background:linear-gradient(#06163a,#0a2352 50%,#06163a)"><div class="wrap">
+  <p class="eyebrow reveal">What is inside</p>
+  <h2 class="reveal">Built for how schools really run</h2>
+  <div class="feat reveal" style="margin-top:34px">
+    <div><i>👩‍🎓</i><h3>Students and teachers</h3><p>Admissions, profiles, subjects, moves and withdrawals, staff allocation, and bulk import from Excel with a dry run first.</p></div>
+    <div><i>✅</i><h3>Attendance</h3><p>Class registers, absentee lists, calendars and staff attendance. The dashboard shows which sections have not been marked yet.</p></div>
+    <div><i>📝</i><h3>Exams and report cards</h3><p>Exam setup, mark sheets, results with class positions and printable report cards.</p></div>
+    <div><i>💰</i><h3>Fees and finance</h3><p>Fee setup, voucher generation, collection, receipts, defaulters and daily collection reports.</p></div>
+    <div><i>🗓️</i><h3>Timetable, leave, library</h3><p>Generate timetables, manage leave, run the library desk, plus transport, hostel and inventory in the Standard edition.</p></div>
+    <div><i>💾</i><h3>Backups that you can check</h3><p>One-click backup and restore, data health checks and a school-year rollover with an exceptions list.</p></div>
+  </div>
+</div></section>
+
+<section id="urdu"><div class="wrap">
+  <div class="center"><p class="eyebrow reveal">اردو اور English</p>
+  <h2 class="reveal">Fully bilingual, right to left included</h2>
+  <p class="sub reveal">The whole interface, the user manual and the parent app come in English and Urdu. In Urdu the layout flips to read right to left.</p></div>
+  <div class="pair reveal">
+    <figure style="margin:0"><div class="frame" data-zoom="img/overview-dashboard.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/overview-dashboard.webp" alt="Dashboard in English" loading="lazy"></div><figcaption>English</figcaption></figure>
+    <figure style="margin:0"><div class="frame" data-zoom="img/ur-overview-dashboard.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/ur-overview-dashboard.webp" alt="Dashboard in Urdu, right to left" loading="lazy"></div><figcaption>اردو</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="editions" style="background:linear-gradient(#06163a,#0a2352 50%,#06163a)"><div class="wrap">
+  <p class="eyebrow reveal">Editions</p>
+  <h2 class="reveal">Start small. Grow into a network.</h2>
+  <p class="sub reveal">All editions are free and open source. Switch on Standard features in Settings when you need them.</p>
+  <div class="scrollx reveal"><table>
+    <tr><th>Edition</th><th>For</th></tr>
+    <tr><td>Lite</td><td>One school, up to about 1,200 students and 250 staff accounts. Students, attendance, exams and report cards, fees, teachers, reports and backups, in an all-in-one desktop install with a bundled database.</td></tr>
+    <tr><td>Standard</td><td>Everything in Lite plus timetable, leave, admissions, library, transport, hostel, inventory, Active Directory login and a read-only API. One server PC and many client PCs.</td></tr>
+    <tr><td>Madrasa Nexus</td><td>A hub that joins many schools under one head office. Each school keeps working on its own and syncs every few minutes. Head office gets network-wide reports and can hold schools' backup keys.</td></tr>
+    <tr><td>Parent app</td><td>An Android app for parents at schools that joined a hub: attendance, approved results, fees, notices and messages with the class teacher, in English and Urdu.</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <p class="eyebrow reveal">Parent app</p>
+    <h2 class="reveal">Parents in the loop, from their phone</h2>
+    <p class="sub reveal" style="margin-bottom:16px">Parents see only their own children: attendance, approved results, fee vouchers, school notices and messages with the class teacher. Android 7.0 or newer.</p>
+    <ul class="points reveal"><li><span><b>Approved results only.</b> Marks appear after the school approves them.</span></li><li><span><b>English and Urdu.</b> Same as the desktop app.</span></li><li><span><b>Alpha:</b> current builds are signed with a test key, so the APK is for testers.</span></li></ul>
+  </div>
+  <div class="phones reveal">
+    <div class="phone" data-zoom="img/parent-overview.webp"><img src="img/parent-overview.webp" alt="Parent app overview with demo data" loading="lazy"></div>
+    <div class="phone" data-zoom="img/parent-results.webp"><img src="img/parent-results.webp" alt="Parent app results with demo data" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section style="background:linear-gradient(#06163a,#0a2352 50%,#06163a)"><div class="wrap split">
+  <div class="reveal"><div class="frame" data-zoom="img/hub-schools.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/hub-schools.webp" alt="Madrasa Nexus hub listing schools, demo data" loading="lazy"></div></div>
+  <div>
+    <p class="eyebrow reveal">Madrasa Nexus</p>
+    <h2 class="reveal">One head office, many schools</h2>
+    <p class="sub reveal" style="margin-bottom:16px">Nexus is a hub that joins several schools into one network. Think of it as the head office view.</p>
+    <ul class="points reveal"><li><span><b>Schools stay independent.</b> Each keeps running on its own install, even when the link is down, and syncs a copy to the hub every few minutes.</span></li><li><span><b>Network-wide reports.</b> Head office sees all schools together and can correct records.</span></li><li><span><b>Runs anywhere.</b> Ships as a container image, with a guide for Docker Compose, Azure and Google Cloud.</span></li></ul>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <p class="eyebrow reveal">Get Madrasa</p>
+  <h2 class="reveal">Try it with demo data</h2>
+  <p class="sub reveal">Version <span class="ver">0.6.0</span>-alpha, Apache-2.0 licensed. Please test with made-up data only.</p>
+  <div class="tabs reveal" id="tabs"><button data-t="win" class="on">Windows</button><button data-t="deb">Ubuntu / Debian</button><button data-t="appimage">Other Linux</button><button data-t="docs">Manuals</button></div>
+  <div class="pane on reveal" id="p-win"><p>Windows 10 and 11, 64-bit. The installer is not signed yet, so Windows shows "Windows protected your PC": choose <b>More info</b>, then <b>Run anyway</b>.</p><div class="dls"><a class="btn hot small" data-file="Madrasa_@V_x64-setup.exe" href="#">Download the installer (.exe)</a></div></div>
+  <div class="pane reveal" id="p-deb"><p>Debian 12 and 13, Ubuntu 22.04 or newer, Linux Mint 21 or newer. Keep the <code>./</code> so apt installs the local file and its libraries.</p><div class="code"><code>sudo apt install ./Madrasa_@V_amd64.deb</code><button class="copy">Copy</button></div><div class="dls"><a class="btn hot small" data-file="Madrasa_@V_amd64.deb" href="#">Download the .deb</a></div></div>
+  <div class="pane reveal" id="p-appimage"><p>Other 64-bit Linux from 2022 or later.</p><div class="code"><code>chmod +x Madrasa_*_amd64.AppImage &amp;&amp; ./Madrasa_*_amd64.AppImage</code><button class="copy">Copy</button></div><div class="dls"><a class="btn hot small" data-file="Madrasa_@V_amd64.AppImage" href="#">Download the AppImage</a></div></div>
+  <div class="pane reveal" id="p-docs"><p>A full user manual, in both languages, is attached to every release.</p><div class="dls"><a class="btn hot small" data-file="Madrasa-User-Manual-EN.pdf" href="#">Manual, English</a><a class="btn line small" data-file="Madrasa-User-Manual-UR.pdf" href="#">Manual, اردو</a><a class="btn line small" href="https://github.com/quietbytehq/madrasa/blob/main/TESTING.md">Testing guide</a></div></div>
+  <p class="sub reveal" style="margin:22px 0 0;font-size:15px">All builds, including the Android parent app and the Nexus hub image, are on the <a href="https://github.com/quietbytehq/madrasa/releases">releases page</a>. Releases are marked as pre-releases, so GitHub's "latest" link does not show them. Source: <a href="https://github.com/quietbytehq/madrasa">github.com/quietbytehq/madrasa</a>.</p>
+</div></section>
+
+<section style="background:linear-gradient(#06163a,#0a2352)"><div class="wrap"><div class="note reveal">
+  <p class="eyebrow">Straight talk</p>
+  <h2>Alpha means alpha</h2>
+  <p>Madrasa is under active development and is <b>not yet ready for a school's real records</b>. Please try it with made-up data and tell us what breaks. The installers are not code-signed yet, and the parent app is built with a test key.</p>
+  <p>It is tested hard: automated browser tests drive the whole app, and long-run tests simulate days of use with restarts and power cuts. Still, it is early, and your feedback shapes it. <a href="https://github.com/quietbytehq/madrasa/issues">Open an issue</a> with what you found.</p>
+</div></div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="reveal">Schools deserve good software.</h2>
+  <p class="sub reveal" style="margin:0 auto 30px">Free, open source, English and Urdu, built to keep working offline.</p>
+  <div class="cta reveal" style="justify-content:center"><a class="btn hot" href="#install">Download Madrasa</a><a class="btn line" href="https://github.com/quietbytehq/madrasa">View the source</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>Madrasa is a <a href="/">QuietByte</a> project, released under Apache-2.0.</span>
+  <span><a href="/">All QuietByte apps</a> · <a href="https://github.com/quietbytehq/madrasa">GitHub</a></span>
+</div></footer>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<script>
+const VER="0.6.0",BASE="https://github.com/quietbytehq/madrasa/releases/download/v"+VER+"-alpha/";
+document.querySelectorAll(".ver").forEach(n=>n.textContent=VER);
+const fix=s=>s.replace(/@V/g,VER);
+document.querySelectorAll("[data-file]").forEach(a=>a.href=BASE+fix(a.dataset.file));
+document.querySelectorAll(".code code").forEach(c=>c.textContent=fix(c.textContent));
+const win=/Windows/i.test(navigator.userAgent),dW=document.getElementById("dlW"),dL=document.getElementById("dlL");
+dW.href=BASE+"Madrasa_"+VER+"_x64-setup.exe";dL.href="#install";
+if(!win){dL.parentNode.insertBefore(dL,dW);dW.className="btn line"}else{dL.className="btn line"}
+const tabs=document.getElementById("tabs");
+tabs.addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;
+  tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t))});
+if(!win)tabs.querySelector('[data-t="deb"]').click();
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
+  const t=b.previousElementSibling.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)}).catch(()=>{})}));
+const TOUR=[
+["Students","students-list","Every student in one searchable list, with class, section and status."],
+["Attendance","att-register","The class register: mark a section, see absentees, keep a record."],
+["Fees","fees-vouchers","Generate fee vouchers for a class or the whole school, print them and track what is paid."],
+["Receipts","fees-receipt","A printable receipt the moment a fee is collected."],
+["Exams","exams-results","Results with totals, percentages and class positions."],
+["Report cards","exams-cards","Report cards ready to print for each student."],
+["Timetable","tt-view","Class and teacher timetables, generated from your lessons and rules."],
+["Reports","reports-run","Run built-in or custom reports for the whole school."],
+["Teachers","staff-list","Staff records, allocation and attendance."],
+["Library","lib-desk","Issue and return books at the library desk."]];
+const tl=document.getElementById("tlist"),ti=document.getElementById("timg"),tc=document.getElementById("tcap");
+TOUR.forEach((t,i)=>{const b=document.createElement("button");b.innerHTML="<b>"+t[0]+"</b>";b.onclick=()=>show(i);tl.appendChild(b)});
+function show(i){const t=TOUR[i];ti.src="img/"+t[1]+".webp";ti.alt=t[0]+" screen with demo data";tc.innerHTML="<b>"+t[0]+".</b> "+t[2];
+ [...tl.children].forEach((b,j)=>b.classList.toggle("on",j===i));document.getElementById("tframe").dataset.zoom="img/"+t[1]+".webp"}
+show(0);
+let ai=0;const auto=setInterval(()=>{ai=(ai+1)%TOUR.length;show(ai)},5000);
+tl.addEventListener("click",()=>clearInterval(auto));
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbimg");
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(z){lbi.src=z.dataset.zoom;lb.classList.add("on")}else if(lb.contains(e.target))lb.classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+const bar=document.getElementById("bar");addEventListener("scroll",()=>bar.classList.toggle("solid",scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+fetch("../stats.json",{cache:"no-cache"}).then(r=>r.json()).then(s=>{const n=s.projects&&s.projects.madrasa;if(n){const el=document.getElementById("dlcount");el.innerHTML="<b>"+n+"</b> downloads on GitHub";el.hidden=false}}).catch(()=>{});
+</script>
+</body>
+</html>

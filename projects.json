@@ -89,7 +89,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/madrasa",
       "download": "https://github.com/quietbytehq/madrasa/releases/tag/v0.6.0-alpha",
-      "icon": "icons/madrasa.png"
+      "icon": "icons/madrasa.png",
+      "page": "madrasa/"
     },
     {
       "name": "Rabita",
