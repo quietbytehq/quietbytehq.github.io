@@ -147,7 +147,7 @@ function filters(){
   f.innerHTML=keys.map(k=>`<button data-k="${k}" class="${k===filter?"on":""}">${k==="all"?"All":LABEL[k]||k}</button>`).join("");
   f.onclick=e=>{const k=e.target.dataset.k;if(!k)return;filter=k;filters();render()};
 }
-function top(){
+function showTop(){
   const t=all.filter(p=>dlOf(p)>0).sort((a,b)=>dlOf(b)-dlOf(a)).slice(0,4);
   if(!t.length)return;
   document.getElementById("top").hidden=false;
@@ -155,7 +155,7 @@ function top(){
   document.getElementById("totalN").textContent=nf(stats.total||0);
   document.getElementById("totalT").textContent="downloads across "+t.length+" of our top apps and "+all.filter(p=>dlOf(p)>0).length+" released apps";
 }
-Promise.all([fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()),fetch("stats.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{all=d.projects;stats=s||{};filters();render();top();
+Promise.all([fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()),fetch("stats.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{all=d.projects;stats=s||{};filters();render();showTop();
  if(stats.total){document.getElementById("total").hidden=false;document.getElementById("totalN").textContent=nf(stats.total);document.getElementById("totalT").textContent="downloads of "+all.filter(p=>dlOf(p)>0).length+" apps, and counting"}})
  .catch(()=>{document.getElementById("grid").innerHTML='<p class="empty">Could not load projects.</p>'});
 </script>
