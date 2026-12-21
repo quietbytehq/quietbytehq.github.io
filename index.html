@@ -150,29 +150,25 @@ function render(){
     </article>`).join(""):`<p class="empty">Nothing here yet.</p>`;
 }
 
-function ink(card,href,cx,cy){
-  const fx=document.getElementById("inkfx"),r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+function ink(card,href){
+  const fx=document.getElementById("inkfx"),r=card.getBoundingClientRect();
   if(matchMedia("(prefers-reduced-motion:reduce)").matches){location.href=href;return}
-  fx.innerHTML="";const mk=(x,y,d,delay,big,t)=>{const e=document.createElement("i");e.style.cssText=`left:${x}px;top:${y}px;width:${d}px;height:${d}px;transition-delay:${delay}ms;--t:${t||.45}s`;if(big)e.className="big";fx.appendChild(e);return e};
-  const els=[];
-  // ink bursting out of the tile's sides
-  for(let k=0;k<26;k++){const side=k%4,u=Math.random(),d=36+Math.random()*70;
-    let x,y;if(side==0){x=r.left+u*r.width;y=r.top}else if(side==1){x=r.right;y=r.top+u*r.height}else if(side==2){x=r.left+u*r.width;y=r.bottom}else{x=r.left;y=r.top+u*r.height}
-    els.push(mk(x,y,d,Math.random()*120,false,.4+Math.random()*.2))}
-  // the tile itself floods
-  els.push(mk(r.left+r.width/2,r.top+r.height/2,Math.max(r.width,r.height)*1.1,0,false,.4));
-  // then the whole screen fills from the click
-  const R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*2.2;
-  const big=mk(cx,cy,R,330,true,.55);els.push(big);
+  fx.innerHTML="";const els=[];
+  const mk=(x,y,d,delay)=>{const e=document.createElement("i");e.style.cssText=`left:${x}px;top:${y}px;width:${d}px;height:${d}px;transition-delay:${delay}ms;--t:${.4+Math.random()*.25}s`;fx.appendChild(e);els.push(e)};
+  // ink splashes only around the four corners, pushed outwards so the tile stays clear
+  [[r.left,r.top,-1,-1],[r.right,r.top,1,-1],[r.left,r.bottom,-1,1],[r.right,r.bottom,1,1]].forEach(([x,y,sx,sy])=>{
+    for(let k=0;k<7;k++){const d=16+Math.random()*34,ox=(6+Math.random()*34)*sx,oy=(6+Math.random()*34)*sy;
+      mk(x+ox,y+oy,d,Math.random()*140)}
+    mk(x+10*sx,y+10*sy,46,0)});
   requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.classList.add("on"))));
-  setTimeout(()=>{location.href=href},820);
+  setTimeout(()=>{location.href=href},650);
 }
 document.getElementById("grid").addEventListener("click",e=>{
   const card=e.target.closest(".card.go");if(!card)return;
   const a=e.target.closest("a");
   if(a&&!(a.textContent.trim()==="Explore"))return;
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
-  e.preventDefault();ink(card,card.dataset.page,e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+  e.preventDefault();ink(card,card.dataset.page);
 });
 addEventListener("pageshow",()=>{const f=document.getElementById("inkfx");if(f)f.innerHTML=""});
 function filters(){
