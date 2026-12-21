@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170a0a">
+<title>Street Brawl — Side-scrolling beat-em-up for 1 or 2 players (Linux, Windows)</title>
+<meta name="description" content="Street Brawl is a free side-scrolling arcade beat-em-up for 1 or 2 players. Three heroes, twelve stages, weapons, bosses and same-screen co-op. Made with Godot.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="canonical" href="https://quietbytehq.uk/street-brawl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Street Brawl — Take the city back.">
+<meta property="og:description" content="Street Brawl is a free side-scrolling arcade beat-em-up for 1 or 2 players. Three heroes, twelve stages, weapons, bosses and same-screen co-op. Made with Godot.">
+<meta property="og:image" content="https://quietbytehq.uk/street-brawl/img/title.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Street Brawl", "description": "Street Brawl is a free side-scrolling arcade beat-em-up for 1 or 2 players. Three heroes, twelve stages, weapons, bosses and same-screen co-op. Made with Godot.", "url": "https://quietbytehq.uk/street-brawl/", "image": "https://quietbytehq.uk/street-brawl/img/icon.png", "license": "https://www.apache.org/licenses/LICENSE-2.0", "publisher": {"@type": "Organization", "name": "QuietByte", "url": "https://quietbytehq.uk"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "gamePlatform": ["Linux", "Windows"]}</script>
+<style>
+:root{--bg:#170a0a;--bg2:#260f0f;--panel:#361515;--edge:#7a2a2a;--text:#f3f6ff;--mute:#a9b6cf;--a:#ffcc00;--a2:#ef4444;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--a2)}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:11px 22px;background:linear-gradient(var(--bg),transparent);backdrop-filter:blur(8px)}
+.bar.solid{background:var(--bg);border-bottom:1px solid var(--edge)}
+.bar .left{display:flex;align-items:center;gap:14px}
+.bar .qb{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:4px 12px 4px 4px;border:1px solid #ffffff26;border-radius:99px;background:#ffffff0d;transition:.2s}
+.bar .qb:hover{border-color:var(--a)}.bar .qb img{border-radius:50%;background:#fff}
+.bar .sep{width:1px;height:22px;background:#ffffff33}
+.bar .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--text);text-decoration:none}
+.bar .brand img{width:30px;height:30px;border-radius:8px}
+.bar nav{display:flex;gap:22px;align-items:center}
+.bar nav a{color:var(--mute);text-decoration:none;font-size:14px}.bar nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:13px;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;font-family:inherit}
+.btn .os{width:22px;height:22px;flex:none}
+.btn.hot{background:linear-gradient(135deg,var(--a2),var(--a));color:#2a1f00;box-shadow:0 10px 34px #ffcc0055,inset 0 1px 0 #ffffff55}
+.btn.hot:hover{transform:translateY(-2px);box-shadow:0 14px 44px #ffcc0088}
+.btn.line{background:#ffffff0d;color:var(--text);border:1px solid #ffffff33}.btn.line:hover{border-color:var(--a);transform:translateY(-2px)}
+.bar nav a.btn{color:#2a1f00}.btn.small{padding:8px 16px;font-size:14px;border-radius:10px}
+.hero{position:relative;padding:130px 0 90px;overflow:hidden;isolation:isolate;background:radial-gradient(800px 500px at 85% 0,#ffcc0033,transparent 60%),radial-gradient(700px 420px at 0 40%,#ef44441c,transparent 60%),linear-gradient(var(--bg2),var(--bg))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.45;background-image:radial-gradient(#ffffff20 1px,transparent 1.5px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 80%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;animation:drift 16s ease-in-out infinite alternate}
+.orb.o1{width:360px;height:360px;background:var(--a);left:-90px;top:30%}.orb.o2{width:300px;height:300px;background:var(--a2);right:-60px;top:8%;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.12)}}
+.hgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:46px;align-items:center}
+.hcenter{text-align:center;max-width:820px;margin:0 auto}.hcenter .cta,.hcenter .chips{justify-content:center}.hcenter .lead,.hcenter .status{margin-inline:auto}
+.logo{width:128px;height:128px;border-radius:28px;margin:0 0 22px;box-shadow:0 20px 70px #ffcc0066,0 0 0 1px #ffffff22;animation:bob 6s ease-in-out infinite;background:#0006}
+.hcenter .logo{margin-inline:auto}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--a2);border:1px solid #ef444466;padding:5px 14px;border-radius:99px;background:#ef444414;margin-bottom:20px}
+.hero h1{font-size:clamp(52px,9vw,108px);line-height:.95;font-weight:900;background:linear-gradient(120deg,#fff 15%,var(--a2) 60%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero .tagline{font-size:clamp(20px,2.6vw,28px);font-weight:600;margin:14px 0 14px}
+.hero p.lead{color:var(--mute);font-size:18px;margin:0 0 26px;max-width:36em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chips span{font-size:13px;background:#ffffff10;border:1px solid #ffffff22;padding:5px 13px;border-radius:99px}.chips b{color:var(--a2)}
+.status{margin-top:22px;font-size:14px;color:var(--mute);border-left:3px solid var(--a);padding:6px 14px;background:#ffcc0012;border-radius:0 10px 10px 0;max-width:36em;text-align:left}
+.frame{border-radius:14px;overflow:hidden;background:#0b1020;border:1px solid #ffffff2a;box-shadow:0 40px 90px #000a,0 0 0 1px #00000055;cursor:zoom-in}
+.frame .tb{height:28px;background:#ffffff14;display:flex;align-items:center;gap:7px;padding:0 12px}
+.frame .tb i{width:10px;height:10px;border-radius:50%;background:#ffffff40}.frame .tb i:nth-child(1){background:#ff6b6b}.frame .tb i:nth-child(2){background:#ffcf4d}.frame .tb i:nth-child(3){background:#4ade80}
+.frame.game .tb{display:none}
+.frame img{width:100%;height:auto}
+.hero .frame{transform:perspective(1400px) rotateY(-8deg) rotateX(2deg);transition:transform .6s}.hero .frame:hover{transform:none}
+section{padding:92px 0;position:relative}
+section.alt{background:linear-gradient(var(--bg),var(--bg2) 50%,var(--bg))}
+.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--a);margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(32px,5.2vw,54px);line-height:1.04;margin-bottom:16px;font-weight:800}
+.sub{color:var(--mute);max-width:42em;margin:0 0 38px;font-size:18px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+.strip{background:linear-gradient(90deg,var(--bg2),var(--panel),var(--bg2));border-block:1px solid var(--edge);padding:28px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;text-align:center}
+.strip b{display:block;font-size:34px;font-weight:900;background:linear-gradient(120deg,#fff,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.15}
+.strip span{color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-color:var(--a) var(--panel)}
+.gal figure{flex:0 0 min(78%,720px);margin:0;scroll-snap-align:center}
+.gal figcaption{margin-top:10px;font-size:14px;color:var(--mute);text-align:center}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.feat div{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--edge);border-radius:var(--r);padding:26px;transition:.3s}
+.feat div:hover{border-color:var(--a);transform:translateY(-4px);box-shadow:0 18px 44px #ffcc0026}
+.feat i{font-style:normal;font-size:30px;display:block;margin-bottom:10px}
+.feat h3{font-size:21px;margin-bottom:6px}.feat p{margin:0;color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border-radius:var(--r);overflow:hidden;border:1px solid var(--edge)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--edge);vertical-align:top}
+th{background:var(--bg2);color:var(--a2);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+td{color:var(--mute)}td:first-child{color:var(--text);font-weight:600}
+kbd{background:var(--bg2);border:1px solid var(--edge);border-bottom-width:3px;border-radius:6px;padding:1px 8px;font:600 13px ui-monospace,monospace;color:var(--text)}
+.scrollx{overflow-x:auto;border-radius:var(--r)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--panel);color:var(--mute);border:1px solid var(--edge);padding:9px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:15px}
+.tabs button.on{background:linear-gradient(135deg,var(--a2),var(--a));color:#2a1f00;border-color:transparent;font-weight:700}
+.pane{display:none;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:26px}.pane.on{display:block}
+.pane p{margin:0 0 14px;color:var(--mute)}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#00000066;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;font:15px ui-monospace,Menlo,monospace;color:var(--a2);margin:8px 0;overflow-x:auto}.code code{white-space:nowrap}
+.copy{flex:none;background:var(--bg2);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:5px 12px;font:600 12px inherit;cursor:pointer}.copy:hover{border-color:var(--a)}
+.dls{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.note{max-width:46em;margin:0 auto;color:var(--mute)}.note h2{font-size:clamp(28px,4.2vw,42px)}.note b{color:var(--text)}
+.final{text-align:center;background:radial-gradient(700px 300px at 50% 0,#ffcc0030,transparent 70%),linear-gradient(var(--bg),var(--bg2));border-top:1px solid var(--edge)}
+.final h2{font-size:clamp(38px,6.5vw,76px)}
+footer{padding:36px 0 50px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{color:var(--mute)}
+.lb{position:fixed;inset:0;z-index:100;background:#000d;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.lb.on{display:flex}.lb img{max-height:92vh;max-width:94vw;border-radius:10px;box-shadow:0 30px 90px #000}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.hero .frame{transform:none}.bar nav a.h{display:none}.bar .qb span{display:none}.bar .qb{padding:3px}.bar .left{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="left"><a class="qb" href="/" title="QuietByte home"><img src="../logo.png" alt="" width="30" height="30"><span>QuietByte</span></a><i class="sep"></i><a class="brand" href="#top"><img src="img/icon.png" alt="">Street Brawl</a></div>
+  <nav><a class="h" href="#look">Screenshots</a><a class="h" href="#features">Features</a><a class="h" href="#install">Install</a><a class="btn hot small" href="#install">Download</a></nav>
+</header>
+<main id="top">
+<div class="hero"><i class="orb o1"></i><i class="orb o2"></i><div class="wrap hgrid"><div><img class="logo" src="img/icon.png" alt="Street Brawl icon" width="128" height="128"><span class="kicker">Free beat-em-up · Linux and Windows</span><h1>Street Brawl</h1><div class="tagline">Take the city back.</div><p class="lead">Three heroes take back the city from Baron Krone&#x27;s gang across twelve stages: back alleys, a moving subway train, a night market, a tower elevator and a car-smashing bonus round.</p><div class="cta"><a class="btn hot" href="#install"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19" rx="9" ry="11" fill="#1b1b1f"/><ellipse cx="16" cy="21" rx="5.6" ry="8" fill="#f4f4f4"/><circle cx="16" cy="7.5" r="5.6" fill="#1b1b1f"/><circle cx="13.9" cy="6.6" r="1.2" fill="#fff"/><circle cx="18.1" cy="6.6" r="1.2" fill="#fff"/><path d="M13.2 9.2q2.8 2.3 5.6 0q-1.2 2.4-2.8 2.4t-2.8-2.4z" fill="#f5a623"/><ellipse cx="11.2" cy="30" rx="4.2" ry="1.9" fill="#f5a623"/><ellipse cx="20.8" cy="30" rx="4.2" ry="1.9" fill="#f5a623"/></svg>Download for Linux</a><a class="btn hot" href="#install"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 5.6 14 4v11H3zM15.5 3.8 29 2v13H15.5zM3 16.5h11V28L3 26.4zM15.5 16.5H29V30l-13.5-1.9z"/></svg>Download for Windows</a><a class="btn line" href="#look">See it</a></div><div class="chips"><span><b>v1.0.0</b></span><span>Apache-2.0</span><span>1-2 players</span><span>Snap Store</span><span id="dlcount" hidden></span></div></div>
+    <div class="frame game" data-zoom="img/title.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/title.webp" alt="Title screen" width="1280" height="720"></div></div></div>
+<div class="strip reveal"><div class="wrap"><div><b>12</b><span>Stages</span></div><div><b>3</b><span>Heroes</span></div><div><b>9</b><span>Villains and bosses</span></div><div><b>2P</b><span>Same-screen co-op</span></div></div></div>
+<section id="look"><div class="wrap"><p class="eyebrow reveal">Take a look</p><h2 class="reveal">See it in action</h2><p class="sub reveal">Real screenshots from the project. Click one to enlarge.</p><div class="gal reveal"><figure><div class="frame game" data-zoom="img/title.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/title.webp" alt="Title screen" loading="lazy"></div><figcaption>Title screen</figcaption></figure><figure><div class="frame game" data-zoom="img/select.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/select.webp" alt="Character select" loading="lazy"></div><figcaption>Character select</figcaption></figure><figure><div class="frame game" data-zoom="img/alley.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/alley.webp" alt="Stage 1: Lowside Alley" loading="lazy"></div><figcaption>Stage 1: Lowside Alley</figcaption></figure><figure><div class="frame game" data-zoom="img/train-coop.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/train-coop.webp" alt="Two players on the subway train" loading="lazy"></div><figcaption>Two players on the subway train</figcaption></figure><figure><div class="frame game" data-zoom="img/night-market.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/night-market.webp" alt="Night market" loading="lazy"></div><figcaption>Night market</figcaption></figure><figure><div class="frame game" data-zoom="img/elevator.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/elevator.webp" alt="Tower elevator" loading="lazy"></div><figcaption>Tower elevator</figcaption></figure><figure><div class="frame game" data-zoom="img/bonus-car.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/bonus-car.webp" alt="Bonus round: smash the car" loading="lazy"></div><figcaption>Bonus round: smash the car</figcaption></figure><figure><div class="frame game" data-zoom="img/final-boss.webp"><div class="tb"><i></i><i></i><i></i></div><img src="img/final-boss.webp" alt="Final boss" loading="lazy"></div><figcaption>Final boss</figcaption></figure></div></div></section>
+<section id="features" class=""><div class="wrap"><p class="eyebrow reveal">What it does</p><h2 class="reveal">Old-school brawling, fresh and free</h2><div class="feat reveal" style="margin-top:34px"><div><i>🥊</i><h3>Three heroes</h3><p>Travis the all-rounder, Iron Magnus for power, and Cherry for speed, each with their own voice and moves.</p></div><div><i>🚇</i><h3>Twelve stages</h3><p>Plus a timed car-smashing bonus round, a fight inside a moving train and a single-screen elevator fight.</p></div><div><i>🔨</i><h3>Weapons everywhere</h3><p>Pipes, bats, batons, chains, knives, katanas, axes and more, including ones you knock out of enemies&#x27; hands.</p></div><div><i>📦</i><h3>Breakable street</h3><p>Smash street furniture to drop food, cash and weapons.</p></div><div><i>🤼</i><h3>Same-screen co-op</h3><p>Play with two gamepads or share a keyboard.</p></div><div><i>💫</i><h3>Comic style</h3><p>Comic hit words, hit-stop impacts, difficulty settings, high scores and an original soundtrack.</p></div></div></div></section>
+<section class="alt"><div class="wrap"><p class="eyebrow reveal">Controls</p><h2 class="reveal">Pick up and play</h2><div class="scrollx reveal"><table><tr><th></th><th>Gamepad</th><th>Keyboard (1 player)</th></tr><tr><td>Move</td><td>Stick or D-pad</td><td>Arrows or WASD</td></tr><tr><td>Punch</td><td>X</td><td>J or Z</td></tr><tr><td>Kick</td><td>B or Y</td><td>L or C</td></tr><tr><td>Jump</td><td>A</td><td>K, X or Space</td></tr><tr><td>Special</td><td>Punch + Kick together</td><td>J + L</td></tr><tr><td>Pause</td><td>Start or Select</td><td>Esc or P</td></tr></table></div></div></section>
+<section id="install" class="alt"><div class="wrap"><p class="eyebrow reveal">Get Street Brawl</p><h2 class="reveal">Install in a minute</h2><p class="sub reveal">Version 1.0.0, Apache-2.0 licensed, made with Godot 4.</p><div class="tabs reveal" id="tabs"><button data-t="0" class=on data-linux>Snap</button><button data-t="1">AppImage / .deb</button><button data-t="2" data-win>Windows</button></div><div class="pane on reveal" id="p-0"><p>From the Snap Store (edge channel).</p><div class="code"><code>sudo snap install street-brawl --edge</code><button class="copy">Copy</button></div><div class="dls"><a class="btn hot small" href="https://snapcraft.io/street-brawl">Street Brawl on the Snap Store</a></div></div><div class="pane reveal" id="p-1"><p>Any distro: make the AppImage executable and run it. Ubuntu and Debian: install the .deb.</p><div class="code"><code>chmod +x StreetBrawl-*.AppImage</code><button class="copy">Copy</button></div><div class="code"><code>sudo apt install ./street-brawl_*_amd64.deb</code><button class="copy">Copy</button></div><div class="dls"><a class="btn hot small" href="https://github.com/quietbytehq/street-brawl/releases/tag/v1.0.0">Get Street Brawl for Linux</a></div></div><div class="pane reveal" id="p-2"><p>Windows 10 and 11. Unzip and run <code>StreetBrawl.exe</code>.</p><div class="dls"><a class="btn hot small" href="https://github.com/quietbytehq/street-brawl/releases/tag/v1.0.0">Get the Windows build</a></div></div><p class="sub reveal" style="margin:22px 0 0;font-size:15px"> Source: <a href="https://github.com/quietbytehq/street-brawl">github.com/quietbytehq/street-brawl</a>.</p></div></section>
+
+<section class="final"><div class="wrap"><h2 class="reveal">Round one. Fight!</h2><p class="sub reveal" style="margin:0 auto 30px">Free, open source and made for two.</p><div class="cta reveal" style="justify-content:center"><a class="btn hot" href="#install">Download Street Brawl</a><a class="btn line" href="https://github.com/quietbytehq/street-brawl">View the source</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>Street Brawl is a <a href="/">QuietByte</a> project.</span><span><a href="/">All QuietByte apps</a> · <a href="https://github.com/quietbytehq/street-brawl">GitHub</a></span></div></footer>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<script>
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{const t=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)}).catch(()=>{})}));
+const tabs=document.getElementById("tabs");
+if(tabs){tabs.addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t))});
+const w=/Windows/i.test(navigator.userAgent);const pick=tabs.querySelector(w?"[data-win]":"[data-linux]");if(pick)pick.click()}
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbimg");
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(z){lbi.src=z.dataset.zoom;lb.classList.add("on")}else if(lb.contains(e.target))lb.classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+const bar=document.getElementById("bar");addEventListener("scroll",()=>bar.classList.toggle("solid",scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+fetch("../stats.json",{cache:"no-cache"}).then(r=>r.json()).then(s=>{const n=s.projects&&s.projects["street-brawl"];if(n){const el=document.getElementById("dlcount");el.innerHTML="<b>"+n+"</b> downloads on GitHub";el.hidden=false}}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -14,7 +14,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/timewizer",
       "download": "https://github.com/quietbytehq/timewizer/releases/tag/v0.2.2",
-      "icon": "icons/timewizer.png"
+      "icon": "icons/timewizer.png",
+      "page": "timewizer/"
     },
     {
       "name": "Orbit",
@@ -29,7 +30,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/orbit",
       "download": "https://github.com/quietbytehq/orbit/releases/tag/v1.0.2",
-      "icon": "icons/orbit.png"
+      "icon": "icons/orbit.png",
+      "page": "orbit/"
     },
     {
       "name": "Stingray",
@@ -44,7 +46,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/stingray",
       "download": "https://github.com/quietbytehq/stingray/releases/tag/v2.1.1",
-      "icon": "icons/stingray.png"
+      "icon": "icons/stingray.png",
+      "page": "stingray/"
     },
     {
       "name": "Burn It!",
@@ -59,7 +62,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/burn-it",
       "download": "https://github.com/quietbytehq/burn-it/releases/tag/v0.1.0",
-      "icon": "icons/burn-it.png"
+      "icon": "icons/burn-it.png",
+      "page": "burn-it/"
     },
     {
       "name": "Graphite Mail",
@@ -74,7 +78,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/graphite-mail",
       "download": "https://github.com/quietbytehq/graphite-mail/releases/tag/v1.12.1",
-      "icon": "icons/graphite-mail.png"
+      "icon": "icons/graphite-mail.png",
+      "page": "graphite-mail/"
     },
     {
       "name": "Madrasa",
@@ -102,7 +107,8 @@
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/rabita",
-      "icon": "icons/rabita.png"
+      "icon": "icons/rabita.png",
+      "page": "rabita/"
     },
     {
       "name": "Lobster Browser",
@@ -116,7 +122,8 @@
       "license": "MPL-2.0",
       "repo": "https://github.com/quietbytehq/LoboBrowser",
       "download": "https://github.com/quietbytehq/LoboBrowser/releases/tag/v0.8.0",
-      "icon": "icons/lobster.png"
+      "icon": "icons/lobster.png",
+      "page": "lobster/"
     },
     {
       "name": "SkyPop",
@@ -131,7 +138,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/skypop",
       "download": "https://github.com/quietbytehq/skypop/releases/tag/v1.1.1",
-      "icon": "icons/skypop.png"
+      "icon": "icons/skypop.png",
+      "page": "skypop/"
     },
     {
       "name": "Teamux",
@@ -162,7 +170,8 @@
       "license": "Apache-2.0 (source)",
       "repo": "https://github.com/quietbytehq/the-last-pocket",
       "download": "https://github.com/quietbytehq/the-last-pocket/releases/tag/v0.8.2",
-      "icon": "icons/the-last-pocket.png"
+      "icon": "icons/the-last-pocket.png",
+      "page": "the-last-pocket/"
     },
     {
       "name": "Nudge",
@@ -177,7 +186,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/nudge",
       "download": "https://github.com/quietbytehq/nudge/releases/tag/v0.5.1",
-      "icon": "icons/nudge.png"
+      "icon": "icons/nudge.png",
+      "page": "nudge/"
     },
     {
       "name": "Dangal",
@@ -208,7 +218,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/firebreak",
       "icon": "icons/firebreak.png",
-      "download": "https://github.com/quietbytehq/firebreak/releases/tag/v0.7.0"
+      "download": "https://github.com/quietbytehq/firebreak/releases/tag/v0.7.0",
+      "page": "firebreak/"
     },
     {
       "name": "Ferry",
@@ -239,7 +250,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/street-brawl",
       "download": "https://github.com/quietbytehq/street-brawl/releases/tag/v1.0.0",
-      "icon": "icons/street-brawl.png"
+      "icon": "icons/street-brawl.png",
+      "page": "street-brawl/"
     },
     {
       "name": "Boba King",
@@ -251,7 +263,8 @@
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/boba-king",
-      "icon": "icons/boba-king.png"
+      "icon": "icons/boba-king.png",
+      "page": "boba-king/"
     },
     {
       "name": "Redacted",
@@ -263,7 +276,8 @@
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/redacted",
-      "icon": "icons/redacted.png"
+      "icon": "icons/redacted.png",
+      "page": "redacted/"
     },
     {
       "name": "Tin Hats",
@@ -275,7 +289,8 @@
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/tin-hats",
-      "icon": "icons/tin-hats.png"
+      "icon": "icons/tin-hats.png",
+      "page": "tin-hats/"
     },
     {
       "name": "Sound Garden",
@@ -287,7 +302,8 @@
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/sound-garden",
-      "icon": "icons/sound-garden.png"
+      "icon": "icons/sound-garden.png",
+      "page": "sound-garden/"
     },
     {
       "name": "QuietByte Office",
@@ -299,7 +315,8 @@
       ],
       "license": "AGPL-3.0 (based on ONLYOFFICE)",
       "repo": "https://github.com/quietbytehq/quietbyte-office",
-      "icon": "icons/quietbyte-office.png"
+      "icon": "icons/quietbyte-office.png",
+      "page": "quietbyte-office/"
     }
   ]
 }

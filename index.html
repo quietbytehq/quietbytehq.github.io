@@ -78,9 +78,37 @@ footer a{color:var(--mute)}
 .card .rip{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(37,99,235,.30) 0,rgba(37,99,235,.14) 55%,rgba(37,99,235,0) 70%);transform:scale(0);animation:rip .62s ease-out forwards}
 @keyframes rip{to{transform:scale(1);opacity:.0}}
 body{transition:opacity .25s ease}body.leaving{opacity:0}
+
+/* --- fancy backdrop --- */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(37,99,235,.16) 1.2px,transparent 1.6px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 62%);mask-image:radial-gradient(ellipse at 50% 0,#000 0,transparent 62%)}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;opacity:.55;animation:bl 22s ease-in-out infinite alternate}
+.blob.b1{width:420px;height:420px;background:#bcd3ff;left:-120px;top:8%}
+.blob.b2{width:380px;height:380px;background:#d8cdfd;right:-100px;top:2%;animation-delay:-8s}
+.blob.b3{width:340px;height:340px;background:#bdeee4;left:38%;top:48%;animation-delay:-14s;opacity:.4}
+@keyframes bl{to{transform:translate(60px,-40px) scale(1.15)}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1 span{background:linear-gradient(100deg,#2563eb,#7c3aed 45%,#0ea5b7);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.constel{position:relative;height:400px;max-width:460px;width:100%;justify-self:end}
+.constel::before{content:"";position:absolute;inset:6% 6%;border-radius:50%;border:1.5px dashed rgba(37,99,235,.28);animation:spin 70s linear infinite}
+.constel::after{content:"";position:absolute;inset:22% 22%;border-radius:50%;border:1.5px dashed rgba(124,58,237,.22);animation:spin 50s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.constel a{position:absolute;display:block;border-radius:22%;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(37,99,235,.18),0 2px 4px rgba(27,36,51,.06);padding:7%;animation:fl 6s ease-in-out infinite;transition:box-shadow .25s,scale .25s}
+.constel a:hover{scale:1.14;box-shadow:0 18px 44px rgba(37,99,235,.35);z-index:3}
+.constel img{width:100%;height:100%;object-fit:contain;border-radius:16%}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.constel .core{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px rgba(37,99,235,.3);border:1px solid var(--line)}
+.constel .core img{width:62px;height:62px;border-radius:14px}
+.card{background:linear-gradient(180deg,#fff,#fbfcfe);position:relative}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2563eb,#7c3aed,#0ea5b7);opacity:0;transition:opacity .25s}
+.card:hover::before{opacity:1}
+.hero .total{backdrop-filter:blur(6px)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.constel{display:none}}
+@media(prefers-reduced-motion:reduce){.blob,.constel a,.constel::before,.constel::after,.hero h1 span{animation:none!important}}
 </style>
 </head>
 <body>
+<i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <div class="wrap">
   <nav>
     <a class="logo" href="#">
@@ -90,13 +118,13 @@ body{transition:opacity .25s ease}body.leaving{opacity:0}
     <a class="gh" href="https://github.com/quietbytehq">GitHub</a>
   </nav>
 
-  <header class="hero">
+  <header class="hero"><div>
     <h1>Free software, <span>built quietly.</span></h1>
     <p>Open-source desktop apps for Linux and Windows. Free to use, share and build on — including commercially.</p>
     <a class="btn" href="#projects">Browse projects</a>
     <a class="btn ghost" href="https://github.com/quietbytehq">View on GitHub</a>
     <div><div class="total" id="total" hidden><b id="totalN"></b><span id="totalT"></span></div></div>
-  </header>
+  </div><div class="constel" id="constel" aria-hidden="true"><div class="core"><img src="logo.png" alt=""></div></div></header>
 
   <section id="top" hidden>
     <h2>Most downloaded</h2>
@@ -167,6 +195,16 @@ document.getElementById("grid").addEventListener("click",e=>{
   e.preventDefault();press(card,card.dataset.page,e);
 });
 addEventListener("pageshow",()=>{document.body.classList.remove("leaving");document.querySelectorAll(".card.pressed").forEach(c=>{c.classList.remove("pressed");c.querySelectorAll(".rip").forEach(r=>r.remove())})});
+
+function constel(){
+  const box=document.getElementById("constel");if(!box)return;
+  const pos=[[50,6,64],[82,20,58],[92,50,66],[80,80,56],[50,92,62],[18,80,58],[6,50,64],[18,20,56],[34,34,48],[66,34,50],[66,66,48],[34,66,50]];
+  const apps=all.filter(p=>p.icon).sort((a,b)=>dlOf(b)-dlOf(a)).slice(0,pos.length);
+  apps.forEach((p,i)=>{const [x,y,sz]=pos[i],a=document.createElement("a");a.href=p.page||p.download||p.repo;a.title=p.name;
+    a.style.cssText=`left:calc(${x}% - ${sz/2}px);top:calc(${y}% - ${sz/2}px);width:${sz}px;height:${sz}px;animation-delay:${(i*-.9).toFixed(1)}s;animation-duration:${5+i%4}s`;
+    a.innerHTML=`<img src="${esc(p.icon)}" alt="${esc(p.name)}">`;box.appendChild(a)});
+  document.addEventListener("mousemove",e=>{const r=box.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;box.style.transform=`translate(${dx*-10}px,${dy*-8}px)`});
+}
 function filters(){
   const f=document.getElementById("filters");
   const keys=["all",...new Set(all.map(p=>p.status))];
@@ -181,7 +219,7 @@ function showTop(){
   document.getElementById("totalN").textContent=nf(stats.total||0);
   document.getElementById("totalT").textContent="downloads across "+t.length+" of our top apps and "+all.filter(p=>dlOf(p)>0).length+" released apps";
 }
-Promise.all([fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()),fetch("stats.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{all=d.projects;stats=s||{};filters();render();showTop();
+Promise.all([fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()),fetch("stats.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{all=d.projects;stats=s||{};filters();render();showTop();constel();
  if(stats.total){document.getElementById("total").hidden=false;document.getElementById("totalN").textContent=nf(stats.total);document.getElementById("totalT").textContent="downloads of "+all.filter(p=>dlOf(p)>0).length+" apps, and counting"}})
  .catch(()=>{document.getElementById("grid").innerHTML='<p class="empty">Could not load projects.</p>'});
 </script>
