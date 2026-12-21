@@ -6,14 +6,14 @@
       "tagline": "School timetabling, without the headache.",
       "description": "Standalone desktop app for building school timetables, with teacher substitutions, cover sheets, undo/redo and Excel/CSV export.",
       "status": "released",
-      "version": "v0.2.0",
+      "version": "v0.2.2",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/timewizer",
-      "download": "https://github.com/quietbytehq/timewizer/releases/tag/v0.2.0",
+      "download": "https://github.com/quietbytehq/timewizer/releases/tag/v0.2.2",
       "icon": "icons/timewizer.png"
     },
     {
@@ -21,14 +21,14 @@
       "tagline": "A friendly GUI for rclone.",
       "description": "Connect, browse, back up and mount your cloud storage with wizards and plain-language screens. Google Drive, OneDrive, Dropbox, S3, SFTP and network shares.",
       "status": "released",
-      "version": "v1.0.1",
+      "version": "v1.0.2",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/orbit",
-      "download": "https://github.com/quietbytehq/orbit/releases/tag/v1.0.1",
+      "download": "https://github.com/quietbytehq/orbit/releases/tag/v1.0.2",
       "icon": "icons/orbit.png"
     },
     {
@@ -108,13 +108,13 @@
       "tagline": "A fast, ad-free Firefox-based browser.",
       "description": "Built on Firefox ESR with ad and tracker blocking, privacy defaults and a calm new-tab page. A private built-in AI agent is planned. First preview, Linux only.",
       "status": "development",
-      "version": "v0.5.2",
+      "version": "v0.8.0",
       "platforms": [
         "Linux"
       ],
       "license": "MPL-2.0",
       "repo": "https://github.com/quietbytehq/LoboBrowser",
-      "download": "https://github.com/quietbytehq/LoboBrowser/releases/tag/v0.5.2",
+      "download": "https://github.com/quietbytehq/LoboBrowser/releases/tag/v0.8.0",
       "icon": "icons/lobster.png"
     },
     {
@@ -137,14 +137,14 @@
       "tagline": "Microsoft Teams, made to work on Linux and Windows.",
       "description": "An unofficial Microsoft Teams desktop client with native Wayland, PipeWire screen sharing and camera support on Linux, a video studio with skin smoothing, and an adaptive network guardian for weak branch-office links. Version 2 adds a low-hardware mode for older PCs, a hardened sandbox and branch-office tools. For Linux and Windows. Not affiliated with Microsoft.",
       "status": "released",
-      "version": "v2.2.1",
+      "version": "v2.2.2",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/teamux",
-      "download": "https://github.com/quietbytehq/teamux/releases/tag/v2.2.1",
+      "download": "https://github.com/quietbytehq/teamux/releases/tag/v2.2.2",
       "icon": "icons/teamux.png"
     },
     {
@@ -182,7 +182,7 @@
       "tagline": "A 2D fighting game set in Pakistan.",
       "description": "An arcade fighter with ten fighters from around the world, each with a home stage, an ultra move and a painted comic story in Arcade mode, ending with the White Demon. Play the CPU or a friend. Made with Godot.",
       "status": "released",
-      "version": "v1.0.0",
+      "version": "v1.1.1",
       "platforms": [
         "Linux",
         "Windows"
@@ -190,7 +190,7 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/dangal",
       "icon": "icons/dangal.png",
-      "download": "https://github.com/quietbytehq/dangal/releases/tag/v1.0.0"
+      "download": "https://github.com/quietbytehq/dangal/releases/tag/v1.1.1"
     },
     {
       "name": "Firebreak",
@@ -212,14 +212,14 @@
       "tagline": "Move virtual machines between hypervisors.",
       "description": "Migrates VMs between VMware ESXi, Proxmox VE and Hyper-V. It checks free space before it starts and verifies the copy afterwards. Disks flow directly between the hypervisors, so your own machine needs almost no space.",
       "status": "released",
-      "version": "v0.10.0",
+      "version": "v0.11.4",
       "platforms": [
         "Linux",
         "Windows"
       ],
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/ferry",
-      "download": "https://github.com/quietbytehq/ferry/releases/tag/v0.10.0",
+      "download": "https://github.com/quietbytehq/ferry/releases/tag/v0.11.4",
       "icon": "icons/ferry.png"
     },
     {
@@ -250,6 +250,42 @@
       "icon": "icons/boba-king.png"
     },
     {
+      "name": "Redacted",
+      "tagline": "A read-only forensic live USB for incident response.",
+      "description": "Boot a machine hit by ransomware from this USB and it never writes to the machine's own disks. It locks every disk read-only, identifies the machine and shows an on-screen case dossier. Early work in progress, no release yet.",
+      "status": "development",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "Apache-2.0",
+      "repo": "https://github.com/quietbytehq/redacted",
+      "icon": "icons/redacted.png"
+    },
+    {
+      "name": "Tin Hats",
+      "tagline": "A cover-based tactical shooter for local play.",
+      "description": "Green Force against Blue Force, for offline and local-network play, with no accounts or internet needed. There is a training ground and a Commander Duel against the computer so far; network play is planned. Made with Godot.",
+      "status": "development",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "Apache-2.0",
+      "repo": "https://github.com/quietbytehq/tin-hats",
+      "icon": "icons/tin-hats.png"
+    },
+    {
+      "name": "Sound Garden",
+      "tagline": "Phonics lessons that work offline, in any browser.",
+      "description": "A teacher-led phonics app with illustrated stories, picture games, animated handwriting, blending and printable worksheets, starting with s, a, t, i, p, n. No account, server or internet connection needed. In development, no release yet.",
+      "status": "development",
+      "platforms": [
+        "Any browser"
+      ],
+      "license": "Apache-2.0",
+      "repo": "https://github.com/quietbytehq/sound-garden",
+      "icon": "icons/sound-garden.png"
+    },
+    {
       "name": "Darsgah",
       "tagline": "Online classes that work on weak internet.",
       "description": "A low-bandwidth online classroom for schools, built on Jitsi: a server and a simple desktop client for Linux and Windows. Design stage, no release yet.",
@@ -261,6 +297,18 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/darsgah",
       "icon": "icons/darsgah.png"
+    },
+    {
+      "name": "QuietByte Office",
+      "tagline": "Documents, spreadsheets and mail in one window.",
+      "description": "The ONLYOFFICE Desktop Editors plus a Graphite Mail tab, in a single window. Linux first. Based on ONLYOFFICE Desktop Editors by Ascensio System SIA. Planning stage, no release yet.",
+      "status": "planned",
+      "platforms": [
+        "Linux"
+      ],
+      "license": "AGPL-3.0 (based on ONLYOFFICE)",
+      "repo": "https://github.com/quietbytehq/quietbyte-office",
+      "icon": "icons/quietbyte-office.png"
     }
   ]
 }
