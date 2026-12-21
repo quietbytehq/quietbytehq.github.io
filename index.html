@@ -69,6 +69,12 @@ footer a{color:var(--mute)}
 .rank strong{display:block;font-size:17px;letter-spacing:-.2px}.rank small{color:var(--mute);font-size:13px}
 .dl{font-size:12px;color:var(--accent);background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25)!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.card.go{cursor:pointer}.card.go:active{transform:scale(.985)}
+#inkfx{position:fixed;inset:0;z-index:9999;pointer-events:none;filter:url(#goo)}
+#inkfx i{position:absolute;border-radius:50%;background:#1d4ed8;transform:translate(-50%,-50%) scale(0);transition:transform var(--t,.45s) cubic-bezier(.2,.8,.25,1)}
+#inkfx i.on{transform:translate(-50%,-50%) scale(1)}
+#inkfx i.big{background:#1e40af}
 </style>
 </head>
 <body>
@@ -115,6 +121,8 @@ footer a{color:var(--mute)}
   </footer>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>
+<div id="inkfx"></div>
 <script>
 const LABEL={released:"Released",development:"In development",planned:"Planned"};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -128,7 +136,7 @@ function render(){
   const list=all.filter(p=>filter==="all"||p.status===filter).slice().sort((a,b)=>dlOf(b)-dlOf(a));
   const g=document.getElementById("grid");
   g.innerHTML=list.length?list.map(p=>`
-    <article class="card">
+    <article class="card${p.page?" go":''}"${p.page?` data-page="${esc(p.page)}"`:""}>
       <div class="top"><h3>${p.icon?`<img class="icon" src="${esc(p.icon)}" alt="" width="42" height="42">`:""}${esc(p.name)}</h3><span class="badge ${esc(p.status)}">${LABEL[p.status]||esc(p.status)}${p.version?" · "+esc(p.version):""}</span></div>
       <p class="tag">${esc(p.tagline||"")}</p>
       <p class="desc">${esc(p.description||"")}</p>
@@ -141,6 +149,32 @@ function render(){
       </div>
     </article>`).join(""):`<p class="empty">Nothing here yet.</p>`;
 }
+
+function ink(card,href,cx,cy){
+  const fx=document.getElementById("inkfx"),r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){location.href=href;return}
+  fx.innerHTML="";const mk=(x,y,d,delay,big,t)=>{const e=document.createElement("i");e.style.cssText=`left:${x}px;top:${y}px;width:${d}px;height:${d}px;transition-delay:${delay}ms;--t:${t||.45}s`;if(big)e.className="big";fx.appendChild(e);return e};
+  const els=[];
+  // ink bursting out of the tile's sides
+  for(let k=0;k<26;k++){const side=k%4,u=Math.random(),d=36+Math.random()*70;
+    let x,y;if(side==0){x=r.left+u*r.width;y=r.top}else if(side==1){x=r.right;y=r.top+u*r.height}else if(side==2){x=r.left+u*r.width;y=r.bottom}else{x=r.left;y=r.top+u*r.height}
+    els.push(mk(x,y,d,Math.random()*120,false,.4+Math.random()*.2))}
+  // the tile itself floods
+  els.push(mk(r.left+r.width/2,r.top+r.height/2,Math.max(r.width,r.height)*1.1,0,false,.4));
+  // then the whole screen fills from the click
+  const R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*2.2;
+  const big=mk(cx,cy,R,330,true,.55);els.push(big);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.classList.add("on"))));
+  setTimeout(()=>{location.href=href},820);
+}
+document.getElementById("grid").addEventListener("click",e=>{
+  const card=e.target.closest(".card.go");if(!card)return;
+  const a=e.target.closest("a");
+  if(a&&!(a.textContent.trim()==="Explore"))return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  e.preventDefault();ink(card,card.dataset.page,e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+});
+addEventListener("pageshow",()=>{const f=document.getElementById("inkfx");if(f)f.innerHTML=""});
 function filters(){
   const f=document.getElementById("filters");
   const keys=["all",...new Set(all.map(p=>p.status))];
