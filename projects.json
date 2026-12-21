@@ -222,7 +222,8 @@
       "license": "Apache-2.0",
       "repo": "https://github.com/quietbytehq/ferry",
       "download": "https://github.com/quietbytehq/ferry/releases/tag/v0.11.4",
-      "icon": "icons/ferry.png"
+      "icon": "icons/ferry.png",
+      "page": "ferry/"
     },
     {
       "name": "Street Brawl",

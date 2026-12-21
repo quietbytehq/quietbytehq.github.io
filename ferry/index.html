@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a2b">
+<title>Ferry — Move VMs between VMware, Proxmox and Hyper-V | Free, open source</title>
+<meta name="description" content="Ferry is a free, open-source desktop app for Linux and Windows that migrates virtual machines from VMware ESXi (even ESX 3.x) to Proxmox VE and Hyper-V. It checks space before it starts and verifies every disk after the copy.">
+<link rel="icon" type="image/png" href="img/icon-256.png">
+<link rel="canonical" href="https://quietbytehq.uk/ferry/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ferry — carry your VMs across, safely">
+<meta property="og:description" content="Free, open-source VM migration between VMware, Proxmox and Hyper-V. Pre-flight checks, verified copies.">
+<meta property="og:image" content="https://quietbytehq.uk/ferry/img/icon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ferry","applicationCategory":"UtilitiesApplication","operatingSystem":"Linux, Windows 10/11","description":"Desktop app that migrates virtual machines between VMware ESXi, Proxmox VE and Hyper-V.","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://quietbytehq.uk/ferry/","image":"https://quietbytehq.uk/ferry/img/icon.png","publisher":{"@type":"Organization","name":"QuietByte","url":"https://quietbytehq.uk"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#06121f;--panel:#0c2036;--panel2:#10304a;--edge:#1d4a68;--text:#eaf6fb;--mute:#9fc0d0;--teal:#2dd4bf;--sea:#0ea5b7;--sun:#f6b94a;--coral:#ff6b6b;--blue:#4fa8ff;--green:#4ade80;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--teal)}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:11px 22px;background:linear-gradient(#06121ff0,#06121f00);backdrop-filter:blur(8px)}
+.bar.solid{background:#06121ff4;border-bottom:1px solid var(--edge)}
+.bar .left{display:flex;align-items:center;gap:14px}
+.bar .qb{display:flex;align-items:center;gap:9px;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:4px 12px 4px 4px;border:1px solid #ffffff26;border-radius:99px;background:#ffffff0d;transition:.2s}
+.bar .qb:hover{border-color:var(--teal)}
+.bar .qb img{border-radius:50%;background:#fff}
+.bar .sep{width:1px;height:22px;background:#ffffff33}
+.bar .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:var(--text);text-decoration:none}
+.bar .brand img{width:30px;height:30px;border-radius:8px}
+.bar nav{display:flex;gap:22px;align-items:center}
+.bar nav a{color:var(--mute);text-decoration:none;font-size:14px}.bar nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:13px;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;font-family:inherit}
+.btn .os{width:22px;height:22px;flex:none}
+.btn.hot{background:linear-gradient(135deg,#f6b94a,#f59e0b);color:#2a1a00;box-shadow:0 10px 34px #f59e0b55,inset 0 1px 0 #ffffff66}
+.btn.hot:hover{transform:translateY(-2px);box-shadow:0 14px 44px #f59e0b88}
+.btn.line{background:#ffffff0d;color:var(--text);border:1px solid #ffffff33}.btn.line:hover{border-color:var(--teal);transform:translateY(-2px)}
+.bar nav a.btn{color:#2a1a00}
+.btn.small{padding:8px 16px;font-size:14px;border-radius:10px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(900px 500px at 78% 12%,#f6b94a2e,transparent 60%),linear-gradient(#0a2a44,#06121f 70%)}
+.sun{position:absolute;right:12%;top:15%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffe29a,#f6b94a 60%,#f6b94a00 72%);opacity:.8;z-index:-2;animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.12);opacity:1}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:-1}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:sway 14s linear infinite}
+.waves svg:nth-child(2){animation-duration:22s;animation-direction:reverse;opacity:.7;height:85%}
+.waves svg:nth-child(3){animation-duration:30s;opacity:.5;height:65%}
+@keyframes sway{to{transform:translateX(-50%)}}
+.hero .in{padding:120px 0 150px;max-width:840px;margin:0 auto}
+.logo{width:136px;height:136px;margin:0 auto 22px;border-radius:30px;box-shadow:0 20px 70px #0ea5b788,0 0 0 1px #ffffff22;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-1.5deg)}}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);border:1px solid #f6b94a66;padding:5px 14px;border-radius:99px;background:#f6b94a14;margin-bottom:20px}
+.hero h1{font-size:clamp(60px,12vw,132px);line-height:.95;font-weight:900;background:linear-gradient(120deg,#fff,#bff3ec 40%,#2dd4bf 70%,#f6b94a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero .tagline{font-size:clamp(20px,3vw,30px);font-weight:600;margin:14px 0 18px}
+.hero p.lead{color:var(--mute);max-width:36em;font-size:19px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;justify-content:center}
+.chips span{font-size:13px;background:#ffffff10;border:1px solid #ffffff22;padding:5px 13px;border-radius:99px}.chips b{color:var(--sun)}
+section{padding:96px 0;position:relative}
+.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(34px,5.5vw,58px);line-height:1.03;margin-bottom:16px;font-weight:800}
+.sub{color:var(--mute);max-width:42em;margin:0 0 44px;font-size:18px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+.strip{background:linear-gradient(90deg,#0c2036,#12375a,#0c2036);border-block:1px solid var(--edge);padding:30px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;text-align:center}
+.strip b{display:block;font-size:40px;font-weight:900;background:linear-gradient(120deg,#bff3ec,#f6b94a);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.strip span{color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.feat div{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--edge);border-radius:var(--r);padding:26px;transition:.3s}
+.feat div:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 18px 44px #2dd4bf22}
+.feat i{font-style:normal;font-size:30px;display:block;margin-bottom:10px}
+.feat h3{font-size:21px;margin-bottom:6px}.feat p{margin:0;color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.cap{font-size:12px;color:#7fa3b6;margin-top:12px}
+/* voyage */
+.voy{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--edge);border-radius:var(--r);padding:30px 24px}
+.lane{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.node{text-align:center;padding:16px 8px;border:1px solid var(--edge);border-radius:14px;background:#08192b;font-weight:700;font-size:15px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.sea{position:relative;width:min(34vw,240px);height:54px;border-radius:99px;background:repeating-linear-gradient(90deg,#0ea5b722 0 14px,#0ea5b744 14px 28px);overflow:hidden}
+.box{position:absolute;top:15px;width:24px;height:24px;border-radius:6px;animation:cross 3.2s linear infinite}
+.box:nth-child(1){background:var(--blue)}.box:nth-child(2){background:var(--sun);animation-delay:-1.07s}.box:nth-child(3){background:var(--coral);animation-delay:-2.13s}
+@keyframes cross{from{left:-10%}to{left:100%}}
+.steps{display:grid;gap:9px;margin-top:22px}
+.steps div{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:#08192b;color:var(--mute);font-size:15px;transition:.5s}
+.steps div b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#12375a;color:var(--mute);font-size:13px}
+.steps div.on{border-color:var(--teal);color:var(--text);background:#2dd4bf12}
+.steps div.on b{background:var(--teal);color:#042;}
+.steps div.done b{background:var(--green);color:#042}
+.points{list-style:none;padding:0;margin:0}
+.points li{display:flex;gap:12px;margin:14px 0;color:var(--mute)}.points li b{color:var(--text)}
+.points li::before{content:"";flex:none;width:9px;height:9px;margin-top:10px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--sun))}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border-radius:var(--r);overflow:hidden;border:1px solid var(--edge)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--edge)}
+th{background:var(--panel2);color:var(--teal);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+td{color:var(--mute)}td:first-child{color:var(--text);font-weight:600}
+.ok{color:var(--green);font-weight:700}.plan{color:var(--sun);font-weight:700}
+.scrollx{overflow-x:auto;border-radius:var(--r)}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pages div{border:1px solid var(--edge);border-radius:var(--r);padding:22px;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.pages h3{font-size:19px;color:var(--sun);margin-bottom:6px}.pages p{margin:0;color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--panel);color:var(--mute);border:1px solid var(--edge);padding:9px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:15px}
+.tabs button.on{background:linear-gradient(135deg,#f6b94a,#f59e0b);color:#2a1a00;border-color:transparent;font-weight:700}
+.pane{display:none;background:var(--panel);border:1px solid var(--edge);border-radius:var(--r);padding:26px}.pane.on{display:block}
+.pane p{margin:0 0 14px;color:var(--mute)}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#04101c;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;font:15px ui-monospace,Menlo,monospace;color:#bff3ec;margin:8px 0;overflow-x:auto}
+.code code{white-space:nowrap}
+.copy{flex:none;background:#12375a;color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:5px 12px;font:600 12px inherit;cursor:pointer}.copy:hover{border-color:var(--teal)}
+.dls{display:flex;gap:10px;flex-wrap:wrap}
+.note{max-width:46em;margin:0 auto;color:var(--mute)}.note h2{font-size:clamp(30px,4.5vw,46px)}.note b{color:var(--text)}
+.final{text-align:center;background:radial-gradient(700px 300px at 50% 0,#0ea5b733,transparent 70%),linear-gradient(#06121f,#0a2236);border-top:1px solid var(--edge)}
+.final h2{font-size:clamp(40px,7vw,80px)}
+footer{padding:36px 0 50px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{color:var(--mute)}
+@media(max-width:820px){.split{grid-template-columns:1fr}.bar nav a.h{display:none}.bar .qb span{display:none}.bar .qb{padding:3px}.bar .left{gap:10px}.hero .in{padding-top:110px}.sea{width:22vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="left"><a class="qb" href="/" title="QuietByte home"><img src="../logo.png" alt="" width="30" height="30"><span>QuietByte</span></a><i class="sep"></i><a class="brand" href="#top"><img src="img/icon-256.png" alt="">Ferry</a></div>
+  <nav><a class="h" href="#how">How it works</a><a class="h" href="#routes">Routes</a><a class="h" href="#optimize">Optimize</a><a class="h" href="#install">Install</a><a class="btn hot small" href="#install">Download</a></nav>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="sun"></div>
+  <div class="wrap"><div class="in">
+    <img class="logo" src="img/icon.png" alt="Ferry app icon: a ferry carrying containers" width="136" height="136">
+    <span class="kicker">Free · Open source · Linux and Windows</span>
+    <h1>Ferry</h1>
+    <div class="tagline">Carry your virtual machines across. Safely.</div>
+    <p class="lead">Move VMs from VMware ESXi, even ancient ESX 3.x, to Proxmox VE or Hyper-V. Ferry checks there is room before it starts and proves every disk arrived intact.</p>
+    <div class="cta">
+      <a class="btn hot" id="dlL" href="#install"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="19" rx="9" ry="11" fill="#1b1b1f"/><ellipse cx="16" cy="21" rx="5.6" ry="8" fill="#f4f4f4"/><circle cx="16" cy="7.5" r="5.6" fill="#1b1b1f"/><circle cx="13.9" cy="6.6" r="1.2" fill="#fff"/><circle cx="18.1" cy="6.6" r="1.2" fill="#fff"/><path d="M13.2 9.2q2.8 2.3 5.6 0q-1.2 2.4-2.8 2.4t-2.8-2.4z" fill="#f5a623"/><ellipse cx="11.2" cy="30" rx="4.2" ry="1.9" fill="#f5a623"/><ellipse cx="20.8" cy="30" rx="4.2" ry="1.9" fill="#f5a623"/></svg>Download for Linux</a>
+      <a class="btn hot" id="dlW" href="#install"><svg class="os" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 5.6 14 4v11H3zM15.5 3.8 29 2v13H15.5zM3 16.5h11V28L3 26.4zM15.5 16.5H29V30l-13.5-1.9z"/></svg>Download for Windows</a>
+      <a class="btn line" href="#how">See how it works</a>
+    </div>
+    <div class="chips"><span><b>v<span class="ver">0.11.4</span></b></span><span>Apache-2.0</span><span>Cold migrations</span><span id="dlcount" hidden></span></div>
+  </div></div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#0e6f7e" d="M0 60Q150 10 300 60T600 60T900 60T1200 60V120H0z"/></svg>
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#0b4f66" d="M0 70Q150 25 300 70T600 70T900 70T1200 70V120H0z"/></svg>
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="#06121f" d="M0 85Q150 50 300 85T600 85T900 85T1200 85V120H0z"/></svg>
+  </div>
+</div>
+<div class="strip reveal"><div class="wrap">
+  <div><b>3</b><span>Hypervisors</span></div>
+  <div><b>ESX 3.x</b><span>and newer sources</span></div>
+  <div><b>1 click</b><span>Batch migrations</span></div>
+  <div><b>0</b><span>Disk space needed locally</span></div>
+</div></div>
+
+<section id="how"><div class="wrap split">
+  <div>
+    <p class="eyebrow reveal">How it works</p>
+    <h2 class="reveal">Your laptop steers. The hypervisors do the hauling.</h2>
+    <p class="sub reveal" style="margin-bottom:16px">Ferry only orchestrates. Disk data flows straight from the source host to the destination, so the machine running Ferry needs almost no free space of its own.</p>
+    <ul class="points reveal">
+      <li><span><b>Checks first.</b> Free space with a safety margin, staging room, RAM, a free VM name, required tools and hardware mapping. Nothing starts until every check passes.</span></li>
+      <li><span><b>Verifies after.</b> Disk size, a block-by-block compare, and optional end-to-end SHA-256 and boot tests.</span></li>
+      <li><span><b>Cleans up after itself.</b> Cancel or fail, and the half-built VM is removed. The source VM is never modified.</span></li>
+    </ul>
+  </div>
+  <div class="voy reveal">
+    <div class="lane"><div class="node">VMware<small>ESXi · ESX 3.x</small></div><div class="sea"><i class="box"></i><i class="box"></i><i class="box"></i></div><div class="node">Proxmox / Hyper-V<small>destination</small></div></div>
+    <div class="steps" id="steps">
+      <div class="on"><b>1</b>Pre-flight checks, nothing changed</div>
+      <div><b>2</b>Disks stream host to host</div>
+      <div><b>3</b>Import and attach, set boot order</div>
+      <div><b>4</b>Verify every disk</div>
+      <div><b>5</b>Report saved to History</div>
+    </div>
+    <p class="cap">Illustration of the migration flow, not a screenshot.</p>
+  </div>
+</div></section>
+
+<section id="routes" style="background:linear-gradient(#06121f,#0a2236 50%,#06121f)"><div class="wrap">
+  <p class="eyebrow reveal">Routes</p>
+  <h2 class="reveal">From old VMware to wherever you are going</h2>
+  <p class="sub reveal">Migrations are cold: the source VM is powered off while its disks are copied.</p>
+  <div class="scrollx reveal"><table>
+    <tr><th>Route</th><th>Status</th><th>Notes</th></tr>
+    <tr><td>VMware ESXi / vCenter 5.x+ → Proxmox VE</td><td class="ok">Ready</td><td>The Proxmox node pulls disks directly over HTTPS</td></tr>
+    <tr><td>VMware ESX 3.x / 4.x → Proxmox VE</td><td class="ok">Ready</td><td>Over SSH, for VirtualCenter 2.x era estates</td></tr>
+    <tr><td>VMware (either kind) → Hyper-V</td><td class="ok">Ready</td><td>Streamed over encrypted SMB, converted to VHDX by Windows</td></tr>
+    <tr><td>Proxmox ↔ Hyper-V, Hyper-V → VMware</td><td class="plan">Planned</td><td>On the roadmap</td></tr>
+  </table></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow reveal">Inside the app</p>
+  <h2 class="reveal">Four pages. No command line.</h2>
+  <div class="pages reveal" style="margin-top:34px">
+    <div><h3>Connections</h3><p>Add ESXi, vCenter, Proxmox and Hyper-V hosts and test them. Passwords live in your system keyring, never in a file.</p></div>
+    <div><h3>Migrate</h3><p>Choose the VM, pick the destination, review the checks, and watch live progress with speed and time left. Batch several VMs, now or on a schedule.</p></div>
+    <div><h3>History</h3><p>Every migration with its checks and per-disk verification. Resume from the failed disk instead of starting over.</p></div>
+    <div><h3>Optimize</h3><p>A read-only health check of every VM already on your Proxmox cluster, with a three-sheet Excel report.</p></div>
+  </div>
+</div></section>
+
+<section id="optimize" style="background:linear-gradient(#06121f,#0a2236 50%,#06121f)"><div class="wrap">
+  <p class="eyebrow reveal">Beyond migration</p>
+  <h2 class="reveal">Make your VMs faster after they land</h2>
+  <p class="sub reveal">Ferry looks for the usual Proxmox slow-downs and tells you what to change, one VM at a time and only with your confirmation.</p>
+  <div class="feat reveal">
+    <div><i>🪟</i><h3>Windows done properly</h3><p>Correct OS type, guest agent, TRIM, sensible CPU type and a safe two-step move to VirtIO drivers, so Windows never gets stuck unable to boot.</p></div>
+    <div><i>🔎</i><h3>Optimize scan</h3><p>Flags IDE or SATA disks, emulated network cards, odd CPU types, sockets without NUMA, oversized vCPU counts and more, plus node load.</p></div>
+    <div><i>↩️</i><h3>Automatic rollback</h3><p>If a VirtIO switch does not boot within five minutes, Ferry restores the previous configuration and restarts the VM.</p></div>
+    <div><i>🩺</i><h3>Host health check</h3><p>Read-only report on KVM support, CPU governor, swappiness, ZFS ARC cap and pending updates, with the exact command to fix each.</p></div>
+    <div><i>📋</i><h3>Inventory export</h3><p>Export your VM list with readiness and estimated copy time before you commit to a plan.</p></div>
+    <div><i>⏱️</i><h3>Scheduling</h3><p>Start batches now or at a set time, so the big copies run overnight.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <p class="eyebrow reveal">Trust, built in</p>
+    <h2 class="reveal">Careful with your data and your keys</h2>
+    <ul class="points reveal">
+      <li><span><b>Trust on first use.</b> Ferry shows each server's fingerprint, remembers what you approve and warns if it ever changes.</span></li>
+      <li><span><b>Secrets stay secret.</b> Passwords sit in the system keyring. Proxmox API tokens are supported, and Ferry's SSH key is encrypted.</span></li>
+      <li><span><b>Verified downloads.</b> Every release ships a SHA256SUMS file and is built from pinned actions.</span></li>
+    </ul>
+  </div>
+  <div class="note reveal" style="margin:0"><p class="eyebrow">Straight talk</p><p>Ferry is young software. <b>Test on a clone first and keep a backup you have checked</b> before migrating or changing a production VM. One known limit: for self-signed certificates, HTTPS logins to vCenter, ESXi and Proxmox are not yet pinned, so use Ferry on a trusted network or with CA-signed certificates. Windows installers are not code-signed yet, so SmartScreen will warn on first run.</p></div>
+</div></section>
+
+<section id="install" style="background:linear-gradient(#06121f,#0a2236)"><div class="wrap">
+  <p class="eyebrow reveal">Get Ferry</p>
+  <h2 class="reveal">Install in a minute</h2>
+  <p class="sub reveal">Free for everyone. Version <span class="ver">0.11.4</span>, Apache-2.0 licensed.</p>
+  <div class="tabs reveal" id="tabs"><button data-t="win" class="on">Windows</button><button data-t="deb">Ubuntu / Debian</button><button data-t="appimage">AppImage</button><button data-t="snap">Snap</button></div>
+  <div class="pane on reveal" id="p-win"><p>Windows 10 and 11, Server 2019 and newer. Uses the built-in OpenSSH client.</p><div class="dls"><a class="btn hot small" data-file="Ferry-@V-Setup.exe" href="#">Setup installer (.exe)</a><a class="btn line small" data-file="Ferry-@V-windows-x64-portable.zip" href="#">Portable zip</a></div></div>
+  <div class="pane reveal" id="p-deb"><p>Installs Ferry into your apps menu.</p><div class="code"><code>sudo apt install ./ferry_@V_amd64.deb</code><button class="copy">Copy</button></div><div class="dls"><a class="btn hot small" data-file="ferry_@V_amd64.deb" href="#">Download the .deb</a></div></div>
+  <div class="pane reveal" id="p-appimage"><p>Any Linux distribution. Download, make it executable, run.</p><div class="code"><code>chmod +x Ferry-*-x86_64.AppImage &amp;&amp; ./Ferry-*-x86_64.AppImage</code><button class="copy">Copy</button></div><div class="dls"><a class="btn hot small" data-file="Ferry-@V-x86_64.AppImage" href="#">Download the AppImage</a></div></div>
+  <div class="pane reveal" id="p-snap"><p>Currently published on the edge channel. Then allow access to the system keyring so passwords can be stored.</p><div class="code"><code>sudo snap install ferry-v2v --edge</code><button class="copy">Copy</button></div><div class="code"><code>sudo snap connect ferry-v2v:password-manager-service</code><button class="copy">Copy</button></div></div>
+  <p class="sub reveal" style="margin:22px 0 0;font-size:15px">Checksums and all files are on the <a href="https://github.com/quietbytehq/ferry/releases/latest">GitHub releases page</a>. Source: <a href="https://github.com/quietbytehq/ferry">github.com/quietbytehq/ferry</a>.</p>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="reveal">Bon voyage, little VM.</h2>
+  <p class="sub reveal" style="margin:0 auto 30px">Free, open source, and honest about what it checks.</p>
+  <div class="cta reveal"><a class="btn hot" href="#install">Download Ferry</a><a class="btn line" href="https://github.com/quietbytehq/ferry">View the source</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>Ferry is a <a href="/">QuietByte</a> project. Provided as is, without warranty, under Apache-2.0.</span>
+  <span><a href="/">All QuietByte apps</a> · <a href="https://github.com/quietbytehq/ferry">GitHub</a></span>
+</div></footer>
+<script>
+const VER="0.11.4",BASE="https://github.com/quietbytehq/ferry/releases/download/v"+VER+"/";
+document.querySelectorAll(".ver").forEach(n=>n.textContent=VER);
+const fix=s=>s.replace(/@V/g,VER);
+document.querySelectorAll("[data-file]").forEach(a=>a.href=BASE+fix(a.dataset.file));
+document.querySelectorAll(".code code").forEach(c=>c.textContent=fix(c.textContent));
+const win=/Windows/i.test(navigator.userAgent),dW=document.getElementById("dlW"),dL=document.getElementById("dlL");
+dW.href=BASE+"Ferry-"+VER+"-Setup.exe";
+if(win){dW.parentNode.insertBefore(dW,dL);dL.className="btn line"}else{dW.className="btn line";document.querySelector('[data-t="deb"]').click()}
+const tabs=document.getElementById("tabs");
+tabs.addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;
+  tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+t))});
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
+  const t=b.previousElementSibling.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1600)}).catch(()=>{})}));
+const rows=[...document.querySelectorAll("#steps div")];let si=0;
+function sstep(){rows.forEach((r,i)=>{r.classList.toggle("on",i===si);r.classList.toggle("done",i<si)});si=(si+1)%(rows.length+1);if(si===0)si=0}
+sstep();setInterval(sstep,1900);
+const bar=document.getElementById("bar");addEventListener("scroll",()=>bar.classList.toggle("solid",scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+fetch("../stats.json",{cache:"no-cache"}).then(r=>r.json()).then(s=>{const n=s.projects&&s.projects.ferry;if(n){const el=document.getElementById("dlcount");el.innerHTML="<b>"+n+"</b> downloads on GitHub";el.hidden=false}}).catch(()=>{});
+</script>
+</body>
+</html>
