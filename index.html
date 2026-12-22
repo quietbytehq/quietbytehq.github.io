@@ -89,22 +89,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .hero h1 span{background:linear-gradient(100deg,#2563eb,#7c3aed 45%,#0ea5b7);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 7s ease-in-out infinite alternate}
 @keyframes shine{to{background-position:100% 0}}
-.constel{position:relative;height:400px;max-width:460px;width:100%;justify-self:end}
-.constel::before{content:"";position:absolute;inset:6% 6%;border-radius:50%;border:1.5px dashed rgba(37,99,235,.28);animation:spin 70s linear infinite}
-.constel::after{content:"";position:absolute;inset:22% 22%;border-radius:50%;border:1.5px dashed rgba(124,58,237,.22);animation:spin 50s linear infinite reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.constel a{position:absolute;display:block;border-radius:22%;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(37,99,235,.18),0 2px 4px rgba(27,36,51,.06);padding:7%;animation:fl 6s ease-in-out infinite;transition:box-shadow .25s,scale .25s}
-.constel a:hover{scale:1.14;box-shadow:0 18px 44px rgba(37,99,235,.35);z-index:3}
-.constel img{width:100%;height:100%;object-fit:contain;border-radius:16%}
-@keyframes fl{50%{transform:translateY(-12px)}}
-.constel .core{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px rgba(37,99,235,.3);border:1px solid var(--line)}
-.constel .core img{width:62px;height:62px;border-radius:14px}
+.constel{position:relative;aspect-ratio:1;max-width:500px;width:100%;justify-self:end}
+.constel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constel .ln{stroke:url(#cg);stroke-width:.45;fill:none;stroke-linecap:round;stroke-dasharray:1.4 1.1;animation:flow 2.4s linear infinite;opacity:.8}
+.constel .ln.arc{stroke-width:.3;opacity:.45;animation-duration:4s}
+@keyframes flow{to{stroke-dashoffset:-5}}
+.constel .ring{fill:none;stroke:rgba(37,99,235,.14);stroke-width:.25;stroke-dasharray:.8 1.2}
+.constel a{position:absolute;display:block;padding:6px;border-radius:22%;background:#fff;border:1px solid #c9d8f5;box-shadow:0 8px 22px rgba(37,99,235,.20),0 0 0 3px rgba(37,99,235,.06);animation:pl 4.5s ease-in-out infinite;transition:scale .25s,box-shadow .25s}
+.constel a:hover{scale:1.2;box-shadow:0 16px 40px rgba(37,99,235,.4),0 0 0 4px rgba(37,99,235,.18);z-index:3}
+.constel a img{width:100%;height:100%;object-fit:contain;border-radius:16%;display:block}
+@keyframes pl{50%{box-shadow:0 8px 26px rgba(37,99,235,.38),0 0 0 6px rgba(37,99,235,.10)}}
+.constel .core{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 14px 40px rgba(37,99,235,.35),0 0 0 6px rgba(37,99,235,.10);border:1px solid #c9d8f5;z-index:2}
+.constel .core img{width:64px;height:64px;border-radius:14px}
 .card{background:linear-gradient(180deg,#fff,#fbfcfe);position:relative}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2563eb,#7c3aed,#0ea5b7);opacity:0;transition:opacity .25s}
 .card:hover::before{opacity:1}
 .hero .total{backdrop-filter:blur(6px)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.constel{display:none}}
-@media(prefers-reduced-motion:reduce){.blob,.constel a,.constel::before,.constel::after,.hero h1 span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.blob,.constel a,.constel .ln,.hero h1 span{animation:none!important}}
 </style>
 </head>
 <body>
@@ -198,12 +200,25 @@ addEventListener("pageshow",()=>{document.body.classList.remove("leaving");docum
 
 function constel(){
   const box=document.getElementById("constel");if(!box)return;
-  const pos=[[50,6,64],[82,20,58],[92,50,66],[80,80,56],[50,92,62],[18,80,58],[6,50,64],[18,20,56],[34,34,48],[66,34,50],[66,66,48],[34,66,50]];
-  const apps=all.filter(p=>p.icon).sort((a,b)=>dlOf(b)-dlOf(a)).slice(0,pos.length);
-  apps.forEach((p,i)=>{const [x,y,sz]=pos[i],a=document.createElement("a");a.href=p.page||p.download||p.repo;a.title=p.name;
-    a.style.cssText=`left:calc(${x}% - ${sz/2}px);top:calc(${y}% - ${sz/2}px);width:${sz}px;height:${sz}px;animation-delay:${(i*-.9).toFixed(1)}s;animation-duration:${5+i%4}s`;
-    a.innerHTML=`<img src="${esc(p.icon)}" alt="${esc(p.name)}">`;box.appendChild(a)});
-  document.addEventListener("mousemove",e=>{const r=box.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;box.style.transform=`translate(${dx*-10}px,${dy*-8}px)`});
+  const apps=all.filter(p=>p.icon).sort((a,b)=>dlOf(b)-dlOf(a));
+  const rings=[{n:5,r:22,sz:15,off:-90},{n:7,r:35,sz:13.5,off:-90+360/14},{n:9,r:46,sz:12,off:-90}];
+  const nodes=[];let k=0;
+  rings.forEach((R,ri)=>{for(let i=0;i<R.n&&k<apps.length;i++,k++){const ang=(R.off+i*360/R.n)*Math.PI/180;nodes.push({p:apps[k],ri,i,x:50+R.r*Math.cos(ang),y:50+R.r*Math.sin(ang),sz:R.sz})}});
+  const ns="http://www.w3.org/2000/svg";let svg=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>`;
+  rings.forEach(R=>svg+=`<circle class="ring" cx="50" cy="50" r="${R.r}"/>`);
+  const line=(a,b,c)=>svg+=`<line class="ln ${c||""}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
+  const core={x:50,y:50};
+  const near=(n,ri)=>nodes.filter(m=>m.ri===ri).sort((a,b)=>Math.hypot(a.x-n.x,a.y-n.y)-Math.hypot(b.x-n.x,b.y-n.y))[0];
+  nodes.forEach(n=>{
+    if(n.ri===0)line(core,n);
+    else{const m=near(n,n.ri-1);if(m)line(m,n)}
+    const sib=nodes.find(m=>m.ri===n.ri&&m.i===(n.i+1)%rings[n.ri].n);if(sib&&sib!==n)line(n,sib,"arc");
+  });
+  svg+="</svg>";box.insertAdjacentHTML("afterbegin",svg);
+  nodes.forEach((n,j)=>{const a=document.createElement("a");a.href=n.p.page||n.p.download||n.p.repo;a.title=n.p.name;
+    a.style.cssText=`left:calc(${n.x}% - ${n.sz/2}%);top:calc(${n.y}% - ${n.sz/2}%);width:${n.sz}%;height:${n.sz}%;animation-delay:${(j*-.45).toFixed(2)}s`;
+    a.innerHTML=`<img src="${esc(n.p.icon)}" alt="${esc(n.p.name)}">`;box.appendChild(a)});
+  document.addEventListener("mousemove",e=>{const r=box.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;box.style.transform=`translate(${dx*-8}px,${dy*-6}px)`});
 }
 function filters(){
   const f=document.getElementById("filters");
