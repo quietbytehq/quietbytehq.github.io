@@ -107,9 +107,54 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .hero .total{backdrop-filter:blur(6px)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.constel{display:none}}
 @media(prefers-reduced-motion:reduce){.blob,.constel a,.constel .ln,.hero h1 span{animation:none!important}}
+
+/* ===== premium dark: snooker-ball backdrop ===== */
+:root{color-scheme:dark;--bg:#05080f;--panel:#0c1322;--line:#1b2640;--text:#eef2fb;--mute:#97a4c2;--accent:#5b92ff}
+html{background:#05080f}
+body{background:radial-gradient(1200px 700px at 70% -10%,#0f1c3a 0,transparent 60%),radial-gradient(900px 600px at 0 60%,#0a2a22 0,transparent 60%),#05080f}
+body::before{background:radial-gradient(900px 500px at 15% 5%,rgba(37,99,235,.10),transparent 60%)}
+body::after{background-image:radial-gradient(rgba(140,170,255,.16) 1.2px,transparent 1.6px)}
+.blob{opacity:.16}.blob.b1{background:#2563eb}.blob.b2{background:#7c3aed}.blob.b3{background:#0ea5b7}
+.wrap{z-index:2}
+nav a.gh{background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.hero h1{color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero h1 span{background-image:linear-gradient(100deg,#8bb4ff,#b79cff 45%,#5eead4)}
+.btn{box-shadow:0 8px 28px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.ghost{background:rgba(255,255,255,.04);backdrop-filter:blur(8px);border-color:#2a3a5e;color:var(--text);box-shadow:none}
+.total{background:rgba(13,20,36,.7);border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h2{color:#8fa0c4;letter-spacing:.28em}
+.filters button{background:rgba(255,255,255,.03);border-color:#223052}
+.filters button.on{background:rgba(91,146,255,.14);color:#cfe0ff;border-color:#5b92ff}
+.card{background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.02));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#1f2c4a;box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.card:hover{border-color:#3e63b5;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px #3e63b5,0 0 40px rgba(37,99,235,.22)}
+.card.go:hover{border-color:#5b92ff}
+.card .tag{color:#fff}
+.meta span{background:rgba(255,255,255,.05);border-color:#25324f;color:#a9b6d3}
+.dl{background:rgba(91,146,255,.14)!important;color:#9fc0ff;border-color:rgba(91,146,255,.4)!important}
+.badge{background:rgba(255,255,255,.04)}
+.links a{color:#8bb4ff}
+.rank{background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(12px);border-color:#223052;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.rank:hover{border-color:#4d78d0;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 30px rgba(37,99,235,.25)}
+.about div{background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(10px)}
+.constel .ring{stroke:rgba(120,160,255,.22)}
+.constel .ln{filter:drop-shadow(0 0 1.2px rgba(80,130,255,.9))}
+.constel a,.constel .core{background:#fff;border-color:#3a5ba8}
+.card .rip{background:radial-gradient(circle,rgba(91,146,255,.38) 0,rgba(91,146,255,.16) 55%,rgba(91,146,255,0) 70%)}
+/* the balls */
+.balls{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.balls::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 35%,rgba(5,8,15,.55),transparent 65%),linear-gradient(rgba(5,8,15,.25),rgba(5,8,15,.5))}
+.ball{position:absolute;border-radius:50%;will-change:transform;background:radial-gradient(circle at 31% 27%,rgba(255,255,255,.96) 0,rgba(255,255,255,.55) 2.6%,rgba(255,255,255,0) 8%),radial-gradient(circle at 36% 32%,var(--c1) 0,var(--c2) 50%,var(--c3) 100%);box-shadow:inset -.1em -.13em .26em rgba(0,0,0,.6),inset .05em .06em .18em rgba(255,255,255,.22),0 .12em .35em rgba(0,0,0,.55)}
+.ball::before{content:"";position:absolute;left:14%;top:9%;width:46%;height:30%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0));transform:rotate(-24deg);filter:blur(.012em)}
+.ball::after{content:"";position:absolute;left:8%;right:8%;bottom:3%;height:26%;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.14),transparent 70%)}
+.badge.released{color:#a9c8ff;border-color:rgba(91,146,255,.5);background:rgba(91,146,255,.14)}
+.badge.development{color:#c3cde3;border-color:#3a4868;background:rgba(255,255,255,.06)}
+.badge.planned{color:#fbc275;border-color:rgba(251,194,117,.45);background:rgba(251,194,117,.10)}
+.ball.far{filter:blur(5px);opacity:.85}
+@media(max-width:700px){.ball{opacity:.6}}
 </style>
 </head>
 <body>
+<div class="balls" id="balls" aria-hidden="true"></div>
 <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <div class="wrap">
   <nav>
@@ -237,6 +282,20 @@ function showTop(){
 Promise.all([fetch("projects.json",{cache:"no-cache"}).then(r=>r.json()),fetch("stats.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{all=d.projects;stats=s||{};filters();render();showTop();constel();
  if(stats.total){document.getElementById("total").hidden=false;document.getElementById("totalN").textContent=nf(stats.total);document.getElementById("totalT").textContent="downloads of "+all.filter(p=>dlOf(p)>0).length+" apps, and counting"}})
  .catch(()=>{document.getElementById("grid").innerHTML='<p class="empty">Could not load projects.</p>'});
+
+(function(){
+  const C={red:["#ff5a63","#d3121f","#3d040a"],yellow:["#ffe680","#f2b705","#5c3f00"],green:["#4fd98a","#12873f","#03240f"],brown:["#c28a52","#7a4a1f","#1d0f05"],blue:["#6aa2ff","#1f55c9","#07163d"],pink:["#ffc0d8","#ef6a98","#5e1630"],black:["#6b7280","#1c2029","#000000"],white:["#ffffff","#e7eaf1","#7d869b"]};
+  const L=[["black",30,7,660,.22,0],["white",-9,60,560,.3,0],["red",62,66,430,.42,0],["blue",90,42,360,.5,1],["yellow",10,14,300,.7,1],["pink",40,94,280,.55,1],["green",78,92,240,.8,1],["brown",3,92,210,.85,1],["red",52,4,170,.9,0],["red",95,8,200,.6,1],["red",24,40,130,1,1]];
+  const box=document.getElementById("balls");if(!box)return;const els=[];
+  L.forEach(([c,x,y,sz,d,far])=>{const e=document.createElement("i");e.className="ball"+(far?" far":"");const k=C[c];
+    e.style.cssText=`--c1:${k[0]};--c2:${k[1]};--c3:${k[2]};width:${sz}px;height:${sz}px;font-size:${sz}px;left:calc(${x}vw - ${sz/2}px);top:calc(${y}vh - ${sz/2}px)`;box.appendChild(e);els.push([e,d])});
+  let mx=0,my=0,sy=0,q=false;
+  const draw=()=>{q=false;els.forEach(([e,d])=>{e.style.transform=`translate3d(${mx*d*-26}px,${(-sy*d*.22)+my*d*-18}px,0)`})};
+  const ask=()=>{if(!q){q=true;requestAnimationFrame(draw)}};
+  addEventListener("scroll",()=>{sy=scrollY;ask()},{passive:true});
+  addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;ask()},{passive:true});
+  draw();
+})();
 </script>
 </body>
 </html>
