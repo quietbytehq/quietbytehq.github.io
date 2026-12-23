@@ -201,7 +201,7 @@ addEventListener("pageshow",()=>{document.body.classList.remove("leaving");docum
 function constel(){
   const box=document.getElementById("constel");if(!box)return;
   const apps=all.filter(p=>p.icon).sort((a,b)=>dlOf(b)-dlOf(a));
-  const rings=[{n:5,r:22,sz:15,off:-90},{n:7,r:35,sz:13.5,off:-90+360/14},{n:9,r:46,sz:12,off:-90}];
+  const rings=[{n:5,r:17,sz:14,off:-90},{n:7,r:31,sz:12,off:-90+360/14},{n:9,r:44.5,sz:11,off:-90+10}];
   const nodes=[];let k=0;
   rings.forEach((R,ri)=>{for(let i=0;i<R.n&&k<apps.length;i++,k++){const ang=(R.off+i*360/R.n)*Math.PI/180;nodes.push({p:apps[k],ri,i,x:50+R.r*Math.cos(ang),y:50+R.r*Math.sin(ang),sz:R.sz})}});
   const ns="http://www.w3.org/2000/svg";let svg=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>`;
