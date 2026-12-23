@@ -102,9 +102,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .lb{position:fixed;inset:0;z-index:100;background:#000d;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}.lb.on{display:flex}.lb img{max-height:92vh;max-width:94vw;border-radius:10px;box-shadow:0 30px 90px #000}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.hero .frame{transform:none}.bar nav a.h{display:none}.bar .qb span{display:none}.bar .qb{padding:3px}.bar .left{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+main,.bar,footer{position:relative;z-index:2}
+.balls{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.balls::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 40% at 25% 40%,rgba(5,22,14,.5),transparent 100%)}
+.ball{position:absolute;border-radius:50%;will-change:transform;background:radial-gradient(circle at 31% 27%,#fff 0,rgba(255,255,255,.9) 1.6%,rgba(255,255,255,.35) 4.5%,rgba(255,255,255,0) 9%),radial-gradient(circle at 36% 32%,var(--c1) 0,var(--c2) 50%,var(--c3) 100%);box-shadow:inset -.07em -.09em .18em rgba(0,0,0,.55),inset .03em .04em .1em rgba(255,255,255,.28),0 .1em .3em rgba(0,0,0,.6)}
+.ball::before{content:"";position:absolute;left:14%;top:9%;width:46%;height:30%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0));transform:rotate(-24deg)}
+.ball::after{content:"";position:absolute;left:8%;right:8%;bottom:3%;height:26%;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.14),transparent 70%)}
+.ball.far{filter:blur(2px)}
+.hero,section.alt,.strip,.final{background-color:transparent}
+.hero{background:radial-gradient(800px 500px at 85% 0,rgba(224,179,65,.12),transparent 60%),transparent}
+section.alt{background:linear-gradient(rgba(5,22,14,.35),rgba(10,36,23,.55) 50%,rgba(5,22,14,.35))}
+.strip{background:rgba(10,36,23,.72);backdrop-filter:blur(8px)}
+.final{background:radial-gradient(700px 300px at 50% 0,rgba(224,179,65,.18),transparent 70%),rgba(5,22,14,.6)}
+.feat div,.pane,table{backdrop-filter:blur(10px)}
+@media(max-width:700px){.ball{opacity:.55}}
 </style>
 </head>
 <body>
+<div class="balls" id="balls" aria-hidden="true"></div>
 <header class="bar" id="bar">
   <div class="left"><a class="qb" href="/" title="QuietByte home"><img src="../logo.png" alt="" width="30" height="30"><span>QuietByte</span></a><i class="sep"></i><a class="brand" href="#top"><img src="img/icon.png" alt="">The Last Pocket</a></div>
   <nav><a class="h" href="#look">Screenshots</a><a class="h" href="#features">Features</a><a class="h" href="#install">Install</a><a class="btn hot small" href="#install">Download</a></nav>
@@ -134,6 +150,20 @@ const bar=document.getElementById("bar");addEventListener("scroll",()=>bar.class
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
 fetch("../stats.json",{cache:"no-cache"}).then(r=>r.json()).then(s=>{const n=s.projects&&s.projects["the-last-pocket"];if(n){const el=document.getElementById("dlcount");el.innerHTML="<b>"+n+"</b> downloads on GitHub";el.hidden=false}}).catch(()=>{});
+</script>
+<script>
+(function(){
+const C={red:["#ff5a63","#d3121f","#3d040a"],yellow:["#ffe680","#f2b705","#5c3f00"],green:["#4fd98a","#12873f","#03240f"],brown:["#c28a52","#7a4a1f","#1d0f05"],blue:["#6aa2ff","#1f55c9","#07163d"],pink:["#ffc0d8","#ef6a98","#5e1630"],black:["#6b7280","#1c2029","#000000"],white:["#ffffff","#e7eaf1","#7d869b"]};
+const L=[["black",86,10,640,.22,0],["white",-6,58,560,.3,0],["red",66,70,440,.42,0],["blue",94,50,340,.5,0],["yellow",12,12,320,.7,0],["pink",42,96,280,.55,0],["green",80,96,240,.8,1],["brown",2,94,210,.85,1],["red",52,6,170,.9,1],["red",24,42,130,1,1]];
+const box=document.getElementById("balls");if(!box)return;const els=[];
+L.forEach(([c,x,y,sz,d,far])=>{const e=document.createElement("i");e.className="ball"+(far?" far":"");const k=C[c];e.style.cssText="--c1:"+k[0]+";--c2:"+k[1]+";--c3:"+k[2]+";width:"+sz+"px;height:"+sz+"px;font-size:"+sz+"px;left:calc("+x+"vw - "+sz/2+"px);top:calc("+y+"vh - "+sz/2+"px)";box.appendChild(e);els.push([e,d])});
+let mx=0,my=0,sy=0,q=false;
+const draw=()=>{q=false;els.forEach(([e,d])=>{e.style.transform="translate3d("+(mx*d*-26)+"px,"+((-sy*d*.22)+my*d*-18)+"px,0)"})};
+const ask=()=>{if(!q){q=true;requestAnimationFrame(draw)}};
+addEventListener("scroll",()=>{sy=scrollY;ask()},{passive:true});
+addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;ask()},{passive:true});
+draw();
+})();
 </script>
 </body>
 </html>
