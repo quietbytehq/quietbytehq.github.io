@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-21",
- "total": 835,
+ "updated": "2026-12-23",
+ "total": 866,
  "projects": {
   "timewizer": 65,
-  "orbit": 52,
-  "stingray": 40,
-  "burn-it": 39,
-  "graphite-mail": 38,
-  "madrasa": 115,
+  "orbit": 55,
+  "stingray": 42,
+  "burn-it": 43,
+  "graphite-mail": 40,
+  "madrasa": 118,
   "LoboBrowser": 61,
-  "skypop": 29,
-  "teamux": 149,
+  "skypop": 35,
+  "teamux": 151,
   "the-last-pocket": 36,
   "nudge": 34,
-  "dangal": 81,
+  "dangal": 86,
   "firebreak": 25,
-  "ferry": 67,
+  "ferry": 71,
   "street-brawl": 4
  }
 }
