@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef1f6">
+<title>Support QuietByte</title>
+<meta name="description" content="QuietByte software is free for everyone. Support it if you like, or get help and custom work for your organisation.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<style>
+:root{--bg:#eef1f6;--panel:#fff;--line:#d9e0ea;--text:#1b2433;--mute:#586376;--accent:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(800px 400px at 20% -10%,rgba(37,99,235,.10),transparent 60%),var(--bg);min-height:100vh;color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none}
+.back{color:var(--mute);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 14px;border-radius:99px}
+.back:hover{color:var(--text);border-color:var(--accent)}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;letter-spacing:-1px;margin:50px 0 14px}
+.lead{color:var(--mute);font-size:18px;max-width:36em;margin:0 0 36px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,99,235,.14);border-color:#a9bbd6}
+.card h2{margin:0 0 8px;font-size:21px}
+.card p{color:var(--mute);font-size:15px;margin:0 0 20px;flex:1}
+.btn{display:block;text-align:center;padding:12px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.note{color:var(--mute);font-size:14px;max-width:44em;margin:30px 0 0}
+h3{margin:48px 0 8px;font-size:18px}
+footer{margin:60px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="/"><img src="../logo.png" alt="" width="34" height="34" style="border-radius:8px">QuietByte</a>
+    <a class="back" href="/">All apps</a>
+  </nav>
+  <main>
+    <h1>Support QuietByte</h1>
+    <p class="lead">Every QuietByte app and game is free and open source, and will stay that way. If they help you, here is how you can help back.</p>
+    <div class="cards">
+      <section class="card">
+        <h2>Support the project</h2>
+        <p>Chip in monthly on Patreon to help pay for new features and fixes. Cancel any time. It unlocks nothing, because everything is already free.</p>
+        <a class="btn" href="https://www.patreon.com/QuietByte" rel="noopener">Support on Patreon</a>
+      </section>
+      <section class="card">
+        <h2>Custom work</h2>
+        <p>Need one of the apps adapted for your school or organisation? Tell us what you need and we will send a quote.</p>
+        <a class="btn ghost" href="mailto:hello@quietbytehq.uk?subject=Custom%20work">Ask about custom work</a>
+      </section>
+      <section class="card">
+        <h2>Monthly app support</h2>
+        <p>Help with setup, updates and problems, for a monthly fee. Community help stays free.</p>
+        <a class="btn ghost" href="mailto:hello@quietbytehq.uk?subject=Monthly%20app%20support">Ask about support plans</a>
+      </section>
+    </div>
+    <p class="note">In Pakistan and prefer a bank transfer? <a href="mailto:hello@quietbytehq.uk?subject=Bank%20transfer">Email us</a> for details.<br>Support is optional. QuietByte is not a charity, so payments are not charitable donations.</p>
+    <h3>Free ways to help</h3>
+    <p class="note" style="margin-top:0">Report a bug, star a project on <a href="https://github.com/quietbytehq">GitHub</a>, or tell a friend about an app you like.</p>
+  </main>
+  <footer>© QuietByte · hello@quietbytehq.uk</footer>
+</div>
+</body>
+</html>
